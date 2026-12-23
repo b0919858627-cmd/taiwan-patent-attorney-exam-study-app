@@ -843,6 +843,288 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
 .fest-row.now{outline:2px solid var(--amber)}
 .fest-row.now .fstate{background:var(--amber);color:#fff}
 .shop-item .slot.fest{background:var(--amber-soft);color:var(--amber)}
+
+/* ============================================================
+   精緻化層：整體質感＋手遊感養成互動
+   （只疊加視覺與互動，不改排程、經濟與存檔邏輯）
+   ============================================================ */
+:root{
+  --shadow:0 3px 18px rgba(16,42,36,.08),0 1px 3px rgba(16,42,36,.05);
+  --shadow-lift:0 12px 32px rgba(16,42,36,.13),0 2px 6px rgba(16,42,36,.06);
+  --ring:0 0 0 3px color-mix(in srgb,var(--teal) 26%,transparent);
+}
+@media (prefers-color-scheme: dark){
+  :root{--shadow:0 3px 18px rgba(0,0,0,.38);
+    --shadow-lift:0 12px 32px rgba(0,0,0,.48)}
+}
+::selection{background:color-mix(in srgb,var(--teal) 30%,transparent)}
+body{
+  background:
+    radial-gradient(720px 420px at 88% -120px,
+      color-mix(in srgb,var(--teal) 13%,transparent),transparent 68%),
+    radial-gradient(640px 460px at -180px 34%,
+      color-mix(in srgb,var(--amber) 10%,transparent),transparent 70%),
+    var(--bg);
+}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
+.hero{
+  background:
+    radial-gradient(420px 240px at 92% -40px,rgba(255,214,110,.28),transparent 65%),
+    linear-gradient(135deg,#083f34 0%,#0a4f42 42%,#0e6e5c 72%,#178a6e 100%);
+  box-shadow:0 16px 38px rgba(8,63,52,.28),inset 0 1px 0 rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.14)}
+.hero h1{text-shadow:0 2px 14px rgba(0,0,0,.22)}
+.count b{text-shadow:0 4px 22px rgba(0,0,0,.28)}
+.hstat{background:rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.sec-head{align-items:center}
+.sec-head h2{position:relative;padding-left:15px}
+.sec-head h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.14em;
+  width:5px;border-radius:99px;
+  background:linear-gradient(180deg,var(--amber),var(--teal))}
+.sec-head p{max-width:760px}
+.card{border-radius:20px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--card) 96%,#fff),var(--card));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){
+  .card{background:linear-gradient(180deg,
+    color-mix(in srgb,var(--card) 92%,#fff),var(--card))}
+}
+@media (hover:hover) and (pointer:fine){
+  html[data-mode="web"] .card{transition:box-shadow .28s,border-color .28s,transform .28s}
+  html[data-mode="web"] .card:hover{transform:translateY(-2px);
+    box-shadow:var(--shadow-lift)}
+  .chip:hover,.year-chip:hover,.food-item:hover,.animal-btn:hover{
+    transform:translateY(-1px)}
+  .quiz-opts button:hover:not(:disabled){transform:translateX(3px)}
+  .day-row{border-radius:12px;transition:background .2s}
+  .day-row:hover{background:color-mix(in srgb,var(--teal-soft) 45%,transparent)}
+}
+.btn{box-shadow:0 3px 10px rgba(16,42,36,.12);
+  transition:transform .15s,opacity .15s,box-shadow .2s,filter .2s}
+.btn:hover:not(:disabled){filter:brightness(1.05);
+  box-shadow:0 6px 16px rgba(16,42,36,.16)}
+.btn.primary{background:linear-gradient(160deg,
+  color-mix(in srgb,var(--teal) 82%,#fff),var(--teal) 58%,
+  color-mix(in srgb,var(--teal) 86%,#000))}
+.btn.amber{background:linear-gradient(160deg,
+  color-mix(in srgb,var(--amber) 80%,#fff),var(--amber) 58%,
+  color-mix(in srgb,var(--amber) 88%,#000))}
+.btn.ghost{box-shadow:none}
+.btn.ghost:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+select,input[type=date],input[type=number],input[type=text],textarea{
+  transition:border-color .2s,box-shadow .2s,background .2s}
+select:focus,input[type=date]:focus,input[type=number]:focus,
+input[type=text]:focus,textarea:focus{
+  outline:none;border-color:var(--teal);box-shadow:var(--ring)}
+.bar,.growth-bar,.sum-bar,.q-bar{box-shadow:inset 0 1px 3px rgba(16,42,36,.14)}
+.bar i,.growth-bar i,.sum-bar i,.q-bar i{
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.45),
+    inset 0 -2px 3px rgba(0,0,0,.14)}
+.stat{background:linear-gradient(165deg,var(--bg),
+  color-mix(in srgb,var(--teal-soft) 55%,var(--bg)));
+  border:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
+.chip,.year-chip,.food-item,.animal-btn,.check-item,.weak-chip{
+  transition:transform .16s,border-color .18s,background .18s,box-shadow .18s}
+.chip:active,.year-chip:active,.food-item:active,.animal-btn:active,
+.check-item:active{transform:scale(.97)}
+.food-item.sel{box-shadow:0 6px 16px color-mix(in srgb,var(--amber) 26%,transparent)}
+.animal-btn.sel{box-shadow:0 6px 16px color-mix(in srgb,var(--teal) 24%,transparent)}
+.shop-item{border:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+@media (hover:hover) and (pointer:fine){
+  .shop-item:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+}
+nav.tabs a{box-shadow:0 1px 4px rgba(16,42,36,.05)}
+nav.tabs a.active{box-shadow:inset 0 0 0 1px
+  color-mix(in srgb,var(--teal) 45%,transparent)}
+.appbar a{position:relative}
+.appbar a.active::after{content:"";position:absolute;bottom:2px;left:50%;
+  transform:translateX(-50%);width:16px;height:3px;border-radius:99px;
+  background:var(--teal)}
+.toast{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb,var(--bg) 24%,transparent)}
+.phase.now{box-shadow:inset 0 0 0 1px
+  color-mix(in srgb,var(--teal) 42%,transparent),var(--shadow)}
+.task .done-btn:hover:not(.done){background:var(--teal-soft)}
+.ring-fg{filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--teal) 45%,transparent))}
+
+/* ---------- 養成場景：HUD、對話泡泡、粒子、觸控區 ---------- */
+.pet-scene{position:relative;isolation:isolate;
+  border:3px solid #fff8ec;outline:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(90,50,20,.18),inset 0 0 0 1px rgba(255,255,255,.4);
+  background:#f9ecd9}
+.pet-scene::after{content:"";position:absolute;inset:0;z-index:3;
+  pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(120% 90% at 50% 38%,transparent 62%,rgba(90,50,20,.14) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.14),transparent 22%)}
+.pet-scene svg{position:relative;z-index:1}
+.pet-hud{position:absolute;z-index:6;top:10px;left:10px;right:10px;
+  display:flex;gap:7px;align-items:flex-start;pointer-events:none}
+.hud-pill{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,250,240,.88);color:#5a3d24;
+  border:1px solid rgba(217,185,140,.75);border-radius:999px;
+  padding:5px 12px;font-size:.8rem;font-weight:900;line-height:1.35;
+  box-shadow:0 4px 14px rgba(90,50,20,.16);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-pill .hud-heart{color:#e56b8a}
+.hud-pill.bond{flex-direction:column;align-items:flex-start;gap:3px;
+  border-radius:16px;padding:7px 12px 8px}
+.hud-bond-bar{width:92px;height:6px;border-radius:99px;overflow:hidden;
+  background:rgba(90,50,20,.16)}
+.hud-bond-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#f08aa5,#e56b8a);
+  transition:width .55s cubic-bezier(.22,1,.36,1)}
+.hud-spacer{flex:1}
+.pet-speech{position:absolute;z-index:7;left:52%;top:22%;
+  transform:translate(-8%,0) scale(.7);transform-origin:18% 100%;
+  max-width:min(62%,330px);background:#fffaf0;color:#5a3d24;
+  border:2px solid #e8c39a;border-radius:18px;padding:9px 15px;
+  font-weight:900;font-size:clamp(.86rem,2.4vw,1.02rem);line-height:1.45;
+  box-shadow:0 10px 24px rgba(90,50,20,.2);opacity:0;visibility:hidden;
+  pointer-events:none;text-align:center}
+.pet-speech::after{content:"";position:absolute;left:22px;bottom:-11px;
+  width:18px;height:18px;background:#fffaf0;
+  border-right:2px solid #e8c39a;border-bottom:2px solid #e8c39a;
+  transform:rotate(48deg) skew(12deg,12deg);border-bottom-right-radius:5px}
+.pet-speech.show{visibility:visible;opacity:1;
+  transform:translate(-8%,0) scale(1);
+  transition:opacity .22s,transform .34s cubic-bezier(.34,1.56,.64,1)}
+.pet-speech.hide{opacity:0;transform:translate(-8%,-8px) scale(.92);
+  transition:opacity .3s,transform .3s}
+.pet-fx{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.fx-particle{position:absolute;left:0;top:0;pointer-events:none;
+  font-size:20px;line-height:1;will-change:transform,opacity;
+  filter:drop-shadow(0 3px 4px rgba(90,50,20,.25))}
+.fx-zzz{font-family:"Noto Serif TC",serif;font-weight:900;color:#6a8caf}
+.pet-touch-zone{position:absolute;z-index:9;left:34%;top:6%;
+  width:32%;height:88%;border:none;background:transparent;padding:0;
+  cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+  border-radius:46% 46% 38% 38%}
+.pet-touch-zone:active{cursor:grabbing}
+.pet-touch-zone:focus-visible{box-shadow:inset 0 0 0 3px
+  color-mix(in srgb,var(--teal) 65%,transparent)}
+.pet-touch-hint{position:absolute;z-index:6;left:10px;bottom:10px;
+  pointer-events:none;background:rgba(58,38,22,.62);color:#fff6ea;
+  border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:700;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:opacity .5s,transform .5s}
+.pet-scene.touched .pet-touch-hint{opacity:0;transform:translateY(6px)}
+.pet-toy{position:absolute;z-index:5;left:47%;bottom:7%;width:36px;height:36px;
+  border-radius:50%;opacity:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 13%),
+    repeating-linear-gradient(115deg,#e56b8a 0 10px,#fff3df 10px 20px,#f2c14e 20px 30px);
+  box-shadow:0 10px 14px rgba(90,50,20,.3),inset -6px -8px 12px rgba(90,50,20,.22);
+  will-change:transform,opacity}
+.fly-food{position:fixed;z-index:80;left:0;top:0;font-size:34px;line-height:1;
+  pointer-events:none;filter:drop-shadow(0 8px 10px rgba(90,50,20,.3));
+  will-change:transform,opacity}
+
+/* 寵物自然小動作（所有動物共用，柴犬照片也適用） */
+.eye-wrap{transform:translate(var(--eye-x,0px),var(--eye-y,0px))
+  scale(var(--eye-scale,1))}
+#pet-scene.petting #pet-bob{animation:none}
+#pet-scene.happy-hop #pet-bob{animation:petHappyHop .95s cubic-bezier(.22,1,.36,1)}
+@keyframes petHappyHop{
+  0%{transform:translateY(0) scale(1.04,.94)}
+  34%{transform:translateY(-34px) rotate(-3deg) scale(.97,1.05)}
+  58%{transform:translateY(-24px) rotate(3deg) scale(.99,1.02)}
+  78%{transform:translateY(2px) scale(1.05,.93)}
+  100%{transform:translateY(0) scale(1,1)}}
+#pet-scene.playing-right #pet-bob{animation:petChaseR 1.5s ease-in-out}
+#pet-scene.playing-left #pet-bob{animation:petChaseL 1.5s ease-in-out}
+@keyframes petChaseR{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  24%{transform:translate(34px,-20px) rotate(5deg) scale(.98,1.03)}
+  46%{transform:translate(52px,2px) rotate(2deg) scale(1.04,.94)}
+  70%{transform:translate(26px,-14px) rotate(-3deg)}
+  86%{transform:translate(6px,1px) scale(1.03,.96)}}
+@keyframes petChaseL{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  24%{transform:translate(-34px,-20px) rotate(-5deg) scale(.98,1.03)}
+  46%{transform:translate(-52px,2px) rotate(-2deg) scale(1.04,.94)}
+  70%{transform:translate(-26px,-14px) rotate(3deg)}
+  86%{transform:translate(-6px,1px) scale(1.03,.96)}}
+#pet-scene.looking #pet-bob{animation:petLook 2.2s ease-in-out}
+@keyframes petLook{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  24%{transform:translate(-9px,-2px) rotate(-2.4deg)}
+  52%{transform:translate(0,-4px) rotate(0)}
+  78%{transform:translate(9px,-2px) rotate(2.4deg)}}
+#pet-scene.stretching #pet-bob{animation:petStretch 2.3s ease-in-out}
+@keyframes petStretch{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  30%{transform:translateY(7px) scale(1.07,.9) rotate(-1.5deg)}
+  58%{transform:translateY(-9px) scale(.94,1.08) rotate(1.5deg)}
+  80%{transform:translateY(2px) scale(1.03,.96)}}
+#pet-scene.sniffing #pet-bob{animation:petSniff 1.7s ease-in-out}
+@keyframes petSniff{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  26%{transform:translate(20px,10px) rotate(4deg) scale(1.02,.97)}
+  46%{transform:translate(24px,6px) rotate(3deg)}
+  64%{transform:translate(20px,11px) rotate(4.5deg) scale(1.02,.97)}
+  82%{transform:translate(8px,3px) rotate(1.5deg)}}
+#pet-scene.sleeping svg{filter:brightness(.94) saturate(.92)}
+#pet-scene.sleeping #pet-bob{animation:petSleep 3.4s ease-in-out infinite}
+@keyframes petSleep{
+  0%,100%{transform:translateY(3px) scale(1.015,.985) rotate(-.6deg)}
+  50%{transform:translateY(0) scale(.995,1.012) rotate(.4deg)}}
+#pet-scene.celebrating #pet-bob{animation:petCelebrate 1.25s ease-in-out}
+@keyframes petCelebrate{
+  0%,100%{transform:translateY(0) rotate(0)}
+  18%{transform:translateY(-26px) rotate(-5deg) scale(.97,1.05)}
+  40%{transform:translateY(2px) rotate(3deg) scale(1.05,.93)}
+  62%{transform:translateY(-20px) rotate(5deg) scale(.98,1.04)}
+  84%{transform:translateY(1px) rotate(-2deg) scale(1.03,.96)}}
+
+/* 互動操作列＋親密度 */
+.pet-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.pet-action{border:1px solid var(--line);border-radius:16px;padding:10px 4px 8px;
+  background:linear-gradient(165deg,var(--card),
+    color-mix(in srgb,var(--teal-soft) 52%,var(--card)));
+  font-weight:900;font-size:.9rem;line-height:1.35;min-height:4.1rem;
+  white-space:nowrap;
+  box-shadow:0 3px 10px rgba(16,42,36,.07);
+  transition:transform .16s,border-color .18s,box-shadow .18s}
+.pet-action .pa-ic{display:block;font-size:1.35rem;line-height:1.3}
+.pet-action small{display:block;color:var(--muted);font-size:.7rem;font-weight:700}
+.pet-action:hover:not(:disabled){border-color:var(--teal);
+  transform:translateY(-2px);box-shadow:var(--shadow)}
+.pet-action:active:not(:disabled){transform:scale(.96)}
+.pet-action:disabled{opacity:.48;cursor:default}
+.pet-action.sleeping{border-color:var(--blue);background:var(--blue-soft)}
+.bond-row{display:flex;align-items:center;gap:11px;margin-top:13px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,#f7c8d4 34%,var(--bg)),var(--bg));
+  border:1px solid color-mix(in srgb,#e56b8a 24%,var(--line));
+  border-radius:14px;padding:10px 14px}
+.bond-row .bond-hearts{font-size:1.02rem;letter-spacing:2px;white-space:nowrap}
+.bond-row .bond-text{font-size:.86rem;color:var(--muted);line-height:1.45}
+.bond-row .bond-text b{color:var(--ink)}
+@media (max-width:520px){
+  .pet-actions{gap:7px}
+  .pet-action{font-size:.82rem;min-height:3.9rem;border-radius:14px}
+  .pet-action .pa-ic{font-size:1.22rem}
+  .hud-pill{font-size:.72rem;padding:4px 9px}
+  .hud-pill.bond{padding:6px 10px 7px}
+  .hud-bond-bar{width:70px}
+  .pet-speech{top:25%;max-width:68%}
+  .bond-row{align-items:flex-start;flex-direction:column;gap:3px}
+}
+@media (prefers-reduced-motion: reduce){
+  #pet-scene.happy-hop #pet-bob,#pet-scene.playing-right #pet-bob,
+  #pet-scene.playing-left #pet-bob,#pet-scene.looking #pet-bob,
+  #pet-scene.stretching #pet-bob,#pet-scene.sniffing #pet-bob,
+  #pet-scene.sleeping #pet-bob,#pet-scene.celebrating #pet-bob{animation:none}
+  .pet-speech.show,.pet-speech.hide{transition:none}
+  .card,.btn,.chip,.year-chip,.food-item,.animal-btn,.shop-item,
+  .pet-action{transition:none}
+}
 </style>
 </head>
 <body data-page="study">
@@ -1146,7 +1428,7 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
   <!-- pet raising page -->
   <section id="pet">
     <div class="sec-head"><h2>養成小屋</h2>
-      <p>你讀書，他吃飯長大：從小寶寶一路養成成體。每個節日都會推出限定服裝、壁紙和節日餐點，完成闖關任務還有獎勵可以領。</p></div>
+      <p>你讀書，他吃飯長大：從小寶寶一路養成成體。可以直接摸摸他、滑動逗他、丟球陪玩，他也會自己伸懶腰、聞飯碗、打瞌睡；每個節日還有限定服裝、壁紙和餐點，闖關有獎勵可以領。</p></div>
     <div class="pet-grid">
       <div class="card fest-banner" id="fest-banner"></div>
       <div class="card">
@@ -1613,7 +1895,7 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
                 <text id="shiba-bark-text" class="shiba-bark-text" x="62" y="7" text-anchor="middle">汪！加油！</text>
               </g></g>
               <rect id="shiba-hit" x="205" y="52" width="235" height="318" rx="36"
-                tabindex="0" role="button" aria-label="摸摸柴犬"/>
+                aria-hidden="true"/>
             </g>
 
             <!-- 飯碗 -->
@@ -1626,6 +1908,32 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
               <path d="M-30 10 q30 10 60 0" fill="none" stroke="#fff3df" stroke-width="4" stroke-linecap="round"/>
             </g>
           </svg>
+          <div class="pet-hud" aria-hidden="true">
+            <span class="hud-pill bond"><span><span class="hud-heart">♥</span>
+              親密 <span id="hud-bond-lv">Lv.1</span></span>
+              <span class="hud-bond-bar"><i id="hud-bond-bar"></i></span></span>
+            <span class="hud-spacer"></span>
+            <span class="hud-pill">🪙 <span id="hud-coins">0</span></span>
+            <span class="hud-pill">🍚 <span id="hud-meals">0 份</span></span>
+          </div>
+          <div class="pet-speech" id="pet-speech" aria-live="polite"></div>
+          <div class="pet-toy" id="pet-toy" aria-hidden="true"></div>
+          <div class="pet-fx" id="pet-fx" aria-hidden="true"></div>
+          <button type="button" class="pet-touch-zone" id="pet-touch-zone"
+            aria-label="摸摸你的夥伴：點一下打招呼，按住滑動可以摸摸他"></button>
+          <span class="pet-touch-hint">👆 點他打招呼・按住滑動摸摸他</span>
+        </div>
+
+        <div class="pet-actions" role="group" aria-label="和夥伴互動">
+          <button type="button" class="pet-action" id="pet-action-pet">
+            <span class="pa-ic">🤲</span>摸摸他<small>親密度 +</small></button>
+          <button type="button" class="pet-action" id="pet-action-play">
+            <span class="pa-ic">🎾</span>丟球逗他<small>陪他跑跑跳跳</small></button>
+          <button type="button" class="pet-action" id="pet-action-feed">
+            <span class="pa-ic">🍚</span>餵飯飯<small id="pet-action-feed-sub">先讀書賺飯飯</small></button>
+          <button type="button" class="pet-action" id="pet-action-sleep">
+            <span class="pa-ic">💤</span><span id="pet-action-sleep-label">陪他休息</span>
+            <small>睡一下再陪讀</small></button>
         </div>
 
         <div class="pet-head">
@@ -1633,6 +1941,12 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
           <span class="stage" id="pet-stage-badge">新生寶寶</span>
           <span class="lv" id="pet-lv">Lv.1</span>
           <span class="mood" id="pet-mood"></span>
+        </div>
+
+        <div class="bond-row">
+          <span class="bond-hearts" id="bond-hearts" aria-hidden="true">♡♡♡♡♡</span>
+          <span class="bond-text" id="bond-text">摸摸他、陪他玩、餵他吃飯，
+            親密度就會一點一點長大。</span>
         </div>
 
         <div class="growth-box">
@@ -1710,8 +2024,9 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
             <li><b>累計讀書時數就是他的年齡</b>：寶寶頭大眼大、身體小小的，讀越多長越大。各階段門檻依你的總預定讀書時數<b>先減少 86 小時</b>（留作沒完成順延的緩衝）後重新分配，成體落在備考後段，接近考試時長成成熟成體；改開始日、平日可讀時間或比重，門檻會跟著調整。</li>
             <li><b>每個節日都有限定服裝、壁紙和節日餐點</b>，節日前約一個月就上架，買好之後隨時都能穿、能換。</li>
             <li><b>闖關任務</b>：讀書、餵食一關一關過，獎勵有金幣、免費餐點和節日徽章。</li>
-            <li><b>柴犬是真實狗狗照片</b>：從小寶寶、幼犬、少年一路換成成犬照片，裝扮、家具、節日限定都照樣能穿能布置。他會搖搖晃晃呼吸、偶爾小跳一下，<b>點他一下</b>還會開心連跳跟你汪汪打招呼。</li>
-            <li>養成進度（家具、裝扮、壁紙、徽章、成長）會跟著紀錄檔一起匯出／匯入。</li>
+            <li><b>直接跟他互動</b>：點他打招呼、按住滑動摸摸他（他會跟著你的手歪頭擠擠的），或用操作列丟球逗他、餵飯、陪他休息；摸摸、陪玩和餵食都會累積<b>親密度</b>。放著不管時，他也會自己張望、伸懶腰、聞飯碗或打瞌睡。</li>
+            <li><b>柴犬是真實狗狗照片</b>：從小寶寶、幼犬、少年一路換成成犬照片，裝扮、家具、節日限定都照樣能穿能布置，一樣可以摸摸、逗玩，他會開心連跳跟你汪汪打招呼。</li>
+            <li>養成進度（家具、裝扮、壁紙、徽章、成長、親密度）會跟著紀錄檔一起匯出／匯入。</li>
           </ul>
         </div>
 
@@ -1833,7 +2148,7 @@ var state = {
   verify:[],          // 讀熟驗證紀錄 {date,subjectId,subjectName,chapter,score,quizCorrect,quizTotal,checks,verdict}
   pet:{animal:"hamster", name:"咚咚", owned:[], outfits:[], equipped:{}, fedByDate:{},
     fedBonusByDate:{}, wallpapers:[], wallpaper:"default", selectedFood:"rice",
-    foodStock:{}, bonusCoins:0, spentCoins:0, questClaimed:{}, badges:[]},
+    foodStock:{}, bonusCoins:0, spentCoins:0, questClaimed:{}, badges:[], bond:0},
   conf:3
 };
 /* 目前套用的考試開始日；套用新計畫或匯入紀錄時同步更新 */
@@ -3497,7 +3812,8 @@ function summaryText(totalMins){
         " · 家具 "+state.pet.owned.length+"/"+PET_ITEMS.length+
         " 件 · 裝扮 "+(state.pet.outfits||[]).length+"/"+OUTFITS.length+
         " 件 · 節日壁紙 "+(state.pet.wallpapers||[]).length+
-        " 張 · 闖關徽章 "+(state.pet.badges||[]).length+" 枚";})(),
+        " 張 · 闖關徽章 "+(state.pet.badges||[]).length+
+        " 枚 · 親密度 Lv."+bondInfo().level;})(),
     "歷屆追蹤範圍：民國 110–115 年",""];
   subjects().forEach(function(s){
     var p=subjProgress(s);
@@ -3729,7 +4045,9 @@ function importJSON(file){
         bonusCoins:Math.min(100000,Math.max(0,Math.round(+p.bonusCoins)||0)),
         spentCoins:Math.min(100000,Math.max(0,Math.round(+p.spentCoins)||0)),
         questClaimed:questClaimed,
-        badges:badges
+        badges:badges,
+        /* 親密度（舊紀錄檔沒有這個欄位，預設 0） */
+        bond:Math.min(99999,Math.max(0,Math.round(+p.bond)||0))
       };
       var validIds={}; subjects().forEach(function(x){validIds[x.id]=x.name});
       state.logs=s.logs.filter(function(l){return l&&typeof l==="object"}).map(function(l){
@@ -4065,6 +4383,383 @@ function petSceneAnimation(cls,ms){
   setTimeout(function(){scene.classList.remove(cls)},ms);
 }
 function petEatAnimation(){ petSceneAnimation("eating",2400); }
+
+/* ---------- 手遊感互動：摸摸、逗玩、對話、親密度、待機小動作 ---------- */
+var BOND_LEVELS=[0,10,30,60,110,180,280,420,620,900,1300];
+var PET_PHRASES={
+  hamster:{
+    tap:["吱！你來啦！","陪你讀書！","今天也要加油喔！","再摸一下嘛～"],
+    pet:["好舒服……","吱吱，喜歡你！","臉頰都暖起來了","就這樣陪著我"],
+    play:["追到球了！","再丟一次！","跑跑跑！"],
+    yummy:["好吃好吃！","臉頰塞滿滿！","吃飽才有力氣陪讀"],
+    hungry:["肚子咕嚕咕嚕了……","讀滿 30 分鐘就有飯飯喔"],
+    sleep:["呼……晚安","睡一下，醒來陪你讀"],
+    wake:["睡飽了！精神滿滿！","伸個懶腰，繼續加油！"]
+  },
+  shiba:{
+    tap:["汪！加油！","汪汪！你來啦！","陪你讀書！","你最棒！","再摸一下！"],
+    pet:["汪嗚～好舒服","尾巴停不下來了！","最喜歡你摸摸了","就這樣不要停～"],
+    play:["汪！追到了！","再丟一次再丟一次！","跑起來！"],
+    yummy:["汪！好吃！","吃飽飽，元氣滿滿！","謝謝你的飯飯！"],
+    hungry:["汪嗚……肚子餓了","讀滿 30 分鐘就有飯飯喔"],
+    sleep:["呼……晚安","睡一下，醒來陪你讀"],
+    wake:["汪！睡飽了！","伸個懶腰，繼續加油！"]
+  },
+  cat:{
+    tap:["喵～你來啦","陪你讀書","今天也要加油喔","再摸一下嘛～"],
+    pet:["呼嚕呼嚕……","喵，好舒服","就這樣陪著我","喜歡你摸摸"],
+    play:["抓到球了！","再丟一次！","喵！追到了"],
+    yummy:["好吃，喵～","吃飽才有力氣陪讀","謝謝你的飯飯"],
+    hungry:["喵嗚……肚子餓了","讀滿 30 分鐘就有飯飯喔"],
+    sleep:["呼……晚安","睡一下，醒來陪你讀"],
+    wake:["睡飽了，喵！","伸個懶腰，繼續加油！"]
+  }
+};
+var petFx={speechTimer:null,sleepTimer:null,zzzTimer:null,idleTimer:null,
+  sleeping:false,lastBondAt:0,phraseAt:{}};
+function petReducedMotion(){
+  return window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function bondInfo(){
+  var bond=Math.max(0,Math.round(+state.pet.bond)||0), lv=0;
+  BOND_LEVELS.forEach(function(v,i){ if(bond>=v) lv=i; });
+  var cur=BOND_LEVELS[lv], next=BOND_LEVELS[lv+1];
+  return {bond:bond, level:lv+1,
+    progress:next?Math.min(1,(bond-cur)/(next-cur)):1,
+    toNext:next?next-bond:0, maxed:!next};
+}
+function renderBond(){
+  var b=bondInfo();
+  var lvEl=$("hud-bond-lv"), barEl=$("hud-bond-bar");
+  if(lvEl) lvEl.textContent="Lv."+b.level;
+  if(barEl) barEl.style.width=Math.round(b.progress*100)+"%";
+  var hearts=$("bond-hearts"), text=$("bond-text");
+  if(hearts){
+    var filled=b.maxed?5:Math.round(b.progress*5);
+    hearts.textContent="♥♥♥♥♥".slice(0,filled)+"♡♡♡♡♡".slice(0,5-filled);
+    hearts.style.color="#e56b8a";
+  }
+  if(text){
+    text.innerHTML="<b>親密度 Lv."+b.level+"</b>（累計 "+b.bond+" 點）"+
+      (b.maxed?"，已經是最親密的夥伴了！"
+        :"，再互動 "+b.toNext+" 點升到 Lv."+(b.level+1)+
+         "。摸摸他、陪他玩、餵他吃飯都會增加。");
+  }
+}
+function addBond(n){
+  if(!n) return;
+  var before=bondInfo().level;
+  state.pet.bond=Math.min(99999,(Math.round(+state.pet.bond)||0)+n);
+  renderBond();
+  var after=bondInfo().level;
+  if(after>before){
+    petCelebrate("親密度 Lv."+after+"！更喜歡你了 ♥");
+    toast("♥ 和"+state.pet.name+"的親密度升到 Lv."+after+"！");
+  }
+}
+function petPhrase(kind){
+  var set=(PET_PHRASES[state.pet.animal]||PET_PHRASES.hamster)[kind]||[];
+  if(!set.length) return "";
+  var i=Math.floor(Math.random()*set.length);
+  if(set.length>1 && petFx.phraseAt[kind]===i) i=(i+1)%set.length;
+  petFx.phraseAt[kind]=i;
+  return set[i];
+}
+function petSpeech(text,ms){
+  var el=$("pet-speech"); if(!el||!text) return;
+  el.textContent=text;
+  el.classList.remove("hide");
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(petFx.speechTimer);
+  petFx.speechTimer=setTimeout(function(){
+    el.classList.add("hide");
+    setTimeout(function(){ el.classList.remove("show","hide"); },320);
+  },ms||2400);
+}
+function spawnPetParticles(xPct,yPct,icons,count,big){
+  var layer=$("pet-fx"); if(!layer) return;
+  var n=petReducedMotion()?Math.min(2,count):count;
+  for(var i=0;i<n;i++){
+    var p=document.createElement("span");
+    p.className="fx-particle";
+    p.textContent=icons[i%icons.length];
+    p.style.left=xPct+"%"; p.style.top=yPct+"%";
+    p.style.fontSize=(big?24:17+Math.round(Math.random()*9))+"px";
+    layer.appendChild(p);
+    if(p.animate && !petReducedMotion()){
+      var dx=(Math.random()-.5)*130, dy=-(55+Math.random()*85);
+      var rot=(Math.random()-.5)*70;
+      var anim=p.animate([
+        {transform:"translate(-50%,-50%) scale(.5) rotate(0deg)",opacity:0},
+        {transform:"translate(calc(-50% + "+(dx*.45)+"px),calc(-50% + "+
+          (dy*.5)+"px)) scale(1.15) rotate("+(rot*.5)+"deg)",opacity:1,offset:.32},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+          "px)) scale(.92) rotate("+rot+"deg)",opacity:0}
+      ],{duration:1050+Math.random()*450,easing:"cubic-bezier(.22,1,.36,1)"});
+      (function(node,a){ a.onfinish=function(){ node.remove(); }; })(p,anim);
+    }else{
+      setTimeout((function(node){return function(){node.remove()}})(p),650);
+    }
+  }
+}
+function petBurst(icons,count){
+  spawnPetParticles(50,42,icons||["♥","✨","💛"],count||7);
+}
+function petCelebrate(text){
+  wakePet(true);
+  petSceneAnimation("celebrating",1250);
+  petBurst(["✨","⭐","♥","🎉"],9);
+  if(text) petSpeech(text,2800);
+}
+function wakePet(silent){
+  if(!petFx.sleeping) return;
+  petFx.sleeping=false;
+  clearTimeout(petFx.sleepTimer);
+  clearInterval(petFx.zzzTimer);
+  var scene=$("pet-scene"); if(scene) scene.classList.remove("sleeping");
+  var btn=$("pet-action-sleep"), label=$("pet-action-sleep-label");
+  if(btn) btn.classList.remove("sleeping");
+  if(label) label.textContent="陪他休息";
+  if(!silent){
+    petSceneAnimation("stretching",1600);
+    petSpeech(petPhrase("wake"));
+    petBurst(["✨","☀️"],5);
+  }
+}
+function startPetSleep(){
+  if(petFx.sleeping){ wakePet(false); return; }
+  petFx.sleeping=true;
+  var scene=$("pet-scene"); if(scene) scene.classList.add("sleeping");
+  var btn=$("pet-action-sleep"), label=$("pet-action-sleep-label");
+  if(btn) btn.classList.add("sleeping");
+  if(label) label.textContent="叫醒他";
+  petSpeech(petPhrase("sleep"),2600);
+  var spawnZ=function(){
+    var layer=$("pet-fx"); if(!layer) return;
+    var z=document.createElement("span");
+    z.className="fx-particle fx-zzz"; z.textContent="Z";
+    z.style.left="57%"; z.style.top="30%";
+    z.style.fontSize=(18+Math.round(Math.random()*14))+"px";
+    layer.appendChild(z);
+    if(z.animate && !petReducedMotion()){
+      var a=z.animate([
+        {transform:"translate(-50%,-50%) scale(.6) rotate(-8deg)",opacity:0},
+        {transform:"translate(6px,-34px) scale(1) rotate(4deg)",opacity:.95,offset:.35},
+        {transform:"translate(22px,-72px) scale(1.2) rotate(10deg)",opacity:0}
+      ],{duration:2300,easing:"ease-out"});
+      a.onfinish=function(){ z.remove(); };
+    }else setTimeout(function(){ z.remove(); },900);
+  };
+  spawnZ();
+  petFx.zzzTimer=setInterval(spawnZ,1500);
+  petFx.sleepTimer=setTimeout(function(){ wakePet(false); },14000);
+}
+function petTapReaction(){
+  if(petFx.sleeping){ wakePet(false); return; }
+  petSceneAnimation(state.pet.animal==="shiba"?"shiba-play":"happy-hop",1200);
+  petSpeech(petPhrase("tap"));
+  petBurst(["♥","💛","✨"],7);
+  addBond(1);
+  if(navigator.vibrate) navigator.vibrate(12);
+}
+function playWithToy(){
+  if(petFx.sleeping){ wakePet(false); return; }
+  var scene=$("pet-scene"), toy=$("pet-toy");
+  if(!scene||!toy) return;
+  var dir=Math.random()<.5?-1:1;
+  petSceneAnimation(dir>0?"playing-right":"playing-left",1500);
+  petSpeech(petPhrase("play"));
+  var w=scene.clientWidth||600;
+  toy.style.opacity="1";
+  if(toy.animate && !petReducedMotion()){
+    var dx=dir*w*.3;
+    var anim=toy.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+(dx*.55)+"px,-"+(w*.17)+"px) rotate("+
+        (dir*220)+"deg)",opacity:1,offset:.34},
+      {transform:"translate("+dx+"px,0) rotate("+(dir*430)+"deg)",opacity:1,offset:.55},
+      {transform:"translate("+(dx*.45)+"px,-"+(w*.07)+"px) rotate("+
+        (dir*600)+"deg)",opacity:1,offset:.76},
+      {transform:"translate(0,0) rotate("+(dir*720)+"deg)",opacity:1}
+    ],{duration:1500,easing:"cubic-bezier(.3,.6,.4,1)"});
+    anim.onfinish=function(){ toy.style.opacity="0"; };
+  }else{
+    setTimeout(function(){ toy.style.opacity="0"; },700);
+  }
+  setTimeout(function(){ petBurst(["✨","♥"],5); },760);
+  addBond(2);
+  if(navigator.vibrate) navigator.vibrate([10,40,14]);
+}
+function flyFoodToBowl(icon,fromEl){
+  var scene=$("pet-scene");
+  if(!scene||petReducedMotion()) return;
+  var sr=scene.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():null;
+  var x0=fr?fr.left+fr.width/2:window.innerWidth/2;
+  var y0=fr?fr.top+fr.height/2:window.innerHeight*.8;
+  var x1=sr.left+sr.width*.62, y1=sr.top+sr.height*.9;
+  var el=document.createElement("div");
+  el.className="fly-food"; el.textContent=icon;
+  el.style.transform="translate("+(x0-17)+"px,"+(y0-17)+"px)";
+  document.body.appendChild(el);
+  if(el.animate){
+    var anim=el.animate([
+      {transform:"translate("+(x0-17)+"px,"+(y0-17)+"px) scale(.8) rotate(-8deg)",
+       opacity:1},
+      {transform:"translate("+((x0+x1)/2-17)+"px,"+
+        (Math.min(y0,y1)-110)+"px) scale(1.18) rotate(9deg)",opacity:1,offset:.55},
+      {transform:"translate("+(x1-17)+"px,"+(y1-17)+"px) scale(.92) rotate(0deg)",
+       opacity:1}
+    ],{duration:780,easing:"cubic-bezier(.3,.7,.4,1)"});
+    anim.onfinish=function(){
+      el.remove();
+      spawnPetParticles(62,86,["✨","💛","♥"],6);
+    };
+  }else el.remove();
+}
+function petContextLine(){
+  var s=petStats(), hour=new Date().getHours();
+  if(s.nutrition<50) return petPhrase("hungry");
+  if(hour>=22||hour<6) return "夜深了，讀完這一頁就休息吧";
+  if(s.todayMins>=90) return "今天讀好多，你超棒的！";
+  if(s.mealsAvail>0) return "有飯飯可以餵我喔 🍚";
+  var fest=currentFestival();
+  if(fest) return fest.fest.icon+" "+fest.fest.name+"活動進行中！";
+  var lines=["陪你把這一章讀完","慢慢來，我在這裡陪你",
+    "讀累了就摸摸我休息一下","你專心的樣子最帥了"];
+  return lines[Math.floor(Math.random()*lines.length)];
+}
+function schedulePetIdle(){
+  clearTimeout(petFx.idleTimer);
+  petFx.idleTimer=setTimeout(function(){
+    var scene=$("pet-scene");
+    var busy=!scene||document.body.dataset.page!=="pet"||document.hidden||
+      petFx.sleeping||
+      scene.classList.contains("petting")||
+      scene.classList.contains("eating")||
+      scene.classList.contains("dressing")||
+      scene.classList.contains("happy-hop")||
+      scene.classList.contains("celebrating")||
+      scene.classList.contains("playing-left")||
+      scene.classList.contains("playing-right");
+    if(!busy && !petReducedMotion()){
+      var roll=Math.random();
+      if(roll<.3) petSceneAnimation("looking",2200);
+      else if(roll<.52) petSceneAnimation("stretching",2300);
+      else if(roll<.72) petSceneAnimation("sniffing",1700);
+      else if(roll<.84){
+        petSceneAnimation(state.pet.animal==="shiba"?"shiba-play":"happy-hop",1100);
+        petBurst(["✨"],3);
+      }else petSpeech(petContextLine(),3000);
+      if(Math.random()<.4)
+        spawnPetParticles(18+Math.random()*64,16+Math.random()*30,["✨"],2);
+    }
+    schedulePetIdle();
+  },6500+Math.random()*6500);
+}
+function initPetInteractions(){
+  var scene=$("pet-scene"), zone=$("pet-touch-zone"), bob=$("pet-bob");
+  if(!scene||!zone) return;
+  var down=null;
+  function scenePct(e){
+    var r=scene.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width*100,
+      y:(e.clientY-r.top)/r.height*100, rect:r};
+  }
+  zone.addEventListener("pointerdown",function(e){
+    scene.classList.add("touched");
+    if(petFx.sleeping){ wakePet(false); return; }
+    down={x:e.clientX,y:e.clientY,t:Date.now(),dist:0,rewardAt:0,moved:false};
+    scene.classList.add("petting");
+    try{ zone.setPointerCapture(e.pointerId); }catch(err){}
+    var p=scenePct(e);
+    spawnPetParticles(p.x,p.y,["♥"],2);
+  });
+  zone.addEventListener("pointermove",function(e){
+    if(!down) return;
+    var dx=e.clientX-down.x, dy=e.clientY-down.y;
+    down.dist+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);
+    if(Math.hypot(dx,dy)>10) down.moved=true;
+    var r=scene.getBoundingClientRect();
+    var lean=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.24)));
+    var squash=Math.max(0,Math.min(1,Math.abs(dy)/90));
+    if(bob && !petReducedMotion()){
+      bob.style.transform="translate("+(lean*13)+"px,"+(squash*6)+"px) rotate("+
+        (lean*4.5)+"deg) scale("+(1+squash*.035)+","+(1-squash*.045)+")";
+    }
+    if(down.dist-down.rewardAt>=110){
+      down.rewardAt=down.dist;
+      var p=scenePct(e);
+      spawnPetParticles(p.x,p.y,["♥","💛","✨"],4);
+      addBond(1);
+      if(Math.random()<.45) petSpeech(petPhrase("pet"),2000);
+      if(navigator.vibrate) navigator.vibrate(7);
+    }
+  });
+  function endPointer(e,cancelled){
+    if(!down) return;
+    var wasTap=!cancelled&&!down.moved&&Date.now()-down.t<380;
+    down=null;
+    scene.classList.remove("petting");
+    if(bob) bob.style.transform="";
+    if(wasTap) petTapReaction();
+  }
+  zone.addEventListener("pointerup",function(e){ endPointer(e,false); });
+  zone.addEventListener("pointercancel",function(e){ endPointer(e,true); });
+  zone.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){
+      e.preventDefault(); scene.classList.add("touched"); petTapReaction();
+    }
+  });
+  /* 滑鼠靠近時眼神跟著游標（倉鼠／貓咪），柴犬照片微微探頭 */
+  scene.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse"||down||petFx.sleeping) return;
+    var r=scene.getBoundingClientRect();
+    var nx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)));
+    var ny=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.45))/(r.height/2)));
+    scene.style.setProperty("--eye-x",(nx*3.2).toFixed(1)+"px");
+    scene.style.setProperty("--eye-y",(ny*2.2).toFixed(1)+"px");
+    var photo=$("shiba-photo");
+    if(photo&&state.pet.animal==="shiba")
+      photo.style.transform="translate("+(nx*4)+"px,"+(ny*2)+"px)";
+  });
+  scene.addEventListener("pointerleave",function(){
+    scene.style.setProperty("--eye-x","0px");
+    scene.style.setProperty("--eye-y","0px");
+    var photo=$("shiba-photo");
+    if(photo) photo.style.transform="";
+  });
+  $("pet-action-pet").addEventListener("click",function(){
+    scene.classList.add("touched");
+    if(petFx.sleeping){ wakePet(false); return; }
+    petSceneAnimation(state.pet.animal==="shiba"?"shiba-play":"happy-hop",1100);
+    petSpeech(petPhrase("pet"));
+    petBurst(["♥","💛","♥"],8);
+    addBond(1);
+    if(navigator.vibrate) navigator.vibrate([8,35,8]);
+  });
+  $("pet-action-play").addEventListener("click",function(){
+    scene.classList.add("touched"); playWithToy();
+  });
+  $("pet-action-feed").addEventListener("click",function(){
+    scene.classList.add("touched");
+    var feed=$("btn-feed");
+    if(feed.disabled){
+      wakePet(true);
+      petSceneAnimation("sniffing",1700);
+      petSpeech(petPhrase("hungry"),3000);
+      toast("還沒有飯飯，先讀滿 30 分鐘就有囉 🍚");
+      return;
+    }
+    feed.click();
+  });
+  $("pet-action-sleep").addEventListener("click",function(){
+    scene.classList.add("touched"); startPetSleep();
+  });
+  schedulePetIdle();
+}
 /* 闖關任務：節日期間是節日闖關（獎勵較大、完成給徽章），
    平常是每日闖關。三關依序解鎖：讀書暖身 → 餵食 → 讀書衝刺。 */
 function questInfo(s){
@@ -4122,7 +4817,8 @@ function claimQuest(stageIndex){
     msgs.push("徽章「"+st.reward.badge+"」");
   }
   renderAll();
-  petSceneAnimation("dressing",800);
+  addBond(2);
+  petCelebrate("闖關成功！你超棒的 🎉");
   toast("🎉 闖關成功！領到 "+msgs.join("、"));
 }
 function shopItemHTML(it,owned,afford,btnText,extraClass,slotTag){
@@ -4170,7 +4866,7 @@ function renderPet(){
   $("home-nameplate").textContent=state.pet.name+"的家";
   var nameInput=$("pet-name-input");
   if(document.activeElement!==nameInput) nameInput.value=state.pet.name;
-  Array.prototype.forEach.call(document.querySelectorAll("[data-animal]"),function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll(".animal-btn[data-animal]"),function(btn){
     btn.classList.toggle("sel", btn.getAttribute("data-animal")===state.pet.animal);
   });
   PET_ITEMS.forEach(function(it){
@@ -4227,6 +4923,17 @@ function renderPet(){
     el.textContent=s.coins;
   });
   $("stat-meals").textContent=s.mealsAvail+" 份";
+  $("hud-coins").textContent=s.coins;
+  $("hud-meals").textContent=s.mealsAvail+" 份";
+  renderBond();
+  var feedAction=$("pet-action-feed");
+  if(feedAction){
+    $("pet-action-feed-sub").textContent=s.mealsAvail>0
+      ? "還有 "+s.mealsAvail+" 份飯飯" : "先讀書賺飯飯";
+  }
+  var touchZone=$("pet-touch-zone");
+  if(touchZone) touchZone.setAttribute("aria-label",
+    "摸摸"+state.pet.name+"：點一下打招呼，按住滑動可以摸摸他");
   $("stat-today").textContent=s.todayMins+" 分";
   $("stat-total").textContent=(s.totalMins/60).toFixed(1)+" 小時";
   var feed=$("btn-feed");
@@ -4248,6 +4955,7 @@ function renderPet(){
       if(petStats().coinsRaw<it.price){ toast("金幣不足，再讀一點書賺金幣"); return; }
       state.pet.owned.push(it.id);
       renderAll();
+      petCelebrate(it.icon+" 新家具！家裡更舒服了");
       toast(it.icon+"「"+it.name+"」已布置進"+state.pet.name+"的家！");
     });
   });
@@ -4274,6 +4982,7 @@ function renderPet(){
         state.pet.equipped[it.slot]=it.id;
         renderAll();
         petSceneAnimation("dressing",800);
+        petSpeech("新衣服！好看嗎？ ✨",2600); petBurst(["✨","♥"],6);
         toast(it.icon+"「"+it.name+"」買好了，"+state.pet.name+"穿上超可愛！");
       }else if(state.pet.equipped[it.slot]===it.id){
         delete state.pet.equipped[it.slot];
@@ -4283,6 +4992,7 @@ function renderPet(){
         state.pet.equipped[it.slot]=it.id;
         renderAll();
         petSceneAnimation("dressing",800);
+        petSpeech("換好啦！好看嗎？ ✨",2400); petBurst(["✨"],5);
         toast(state.pet.name+"換上「"+it.name+"」了 "+it.icon);
       }
     });
@@ -4379,7 +5089,11 @@ function renderPet(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-food]"),function(btn){
     btn.addEventListener("click",function(){
       state.pet.selectedFood=btn.getAttribute("data-food");
+      var chosen=foodById(state.pet.selectedFood);
       renderPet();
+      wakePet(true);
+      petSceneAnimation("sniffing",1500);
+      petSpeech(chosen.icon+" "+chosen.name+"！想吃這個～",2200);
     });
   });
   var selStock=state.pet.foodStock[selFood.id]||0;
@@ -4506,6 +5220,7 @@ function renderPet(){
           state.pet.outfits.push(it.id);
           state.pet.equipped[it.slot]=it.id;
           renderAll(); petSceneAnimation("dressing",800);
+          petSpeech("節日限定！超應景 ✨",2600); petBurst(["✨","♥"],6);
           toast(it.icon+"「"+it.name+"」買好了，"+state.pet.name+"穿上超應景！");
         }else if(state.pet.equipped[it.slot]===it.id){
           delete state.pet.equipped[it.slot];
@@ -4514,6 +5229,7 @@ function renderPet(){
         }else{
           state.pet.equipped[it.slot]=it.id;
           renderAll(); petSceneAnimation("dressing",800);
+          petSpeech("換好啦！好看嗎？ ✨",2400); petBurst(["✨"],5);
           toast(state.pet.name+"換上「"+it.name+"」了 "+it.icon);
         }
       });
@@ -4533,10 +5249,12 @@ function renderPet(){
           state.pet.wallpapers.push(w.id);
           state.pet.wallpaper=w.id;
           renderAll();
+          petCelebrate("新壁紙！房間變漂亮了 ✨");
           toast(w.icon+"「"+w.name+"」貼好了，房間煥然一新！");
         }else{
           state.pet.wallpaper=w.id;
           renderAll();
+          petSpeech("壁紙換好啦 ✨",2200); petBurst(["✨"],4);
           toast("壁紙換成「"+w.name+"」了 "+w.icon);
         }
       });
@@ -4584,38 +5302,22 @@ function setPageFromHash(scroll){
 function initPet(){
   /* 預載真實柴犬各階段照片，成長換照片時不閃爍 */
   SHIBA_PHOTOS.forEach(function(p){ var im=new Image(); im.src=p.src; });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-animal]"),function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll(".animal-btn[data-animal]"),function(btn){
     btn.addEventListener("click",function(){
       var id=btn.getAttribute("data-animal");
       var defaults=Object.keys(ANIMALS).map(function(k){return ANIMALS[k].defaultName});
       state.pet.animal=id;
       if(defaults.indexOf(state.pet.name)>=0) state.pet.name=ANIMALS[id].defaultName;
       renderPet();
-      if(id==="shiba") petSceneAnimation("shiba-play",1400);
+      wakePet(true);
+      petSceneAnimation(id==="shiba"?"shiba-play":"happy-hop",1300);
+      petSpeech(petPhrase("tap"),2600);
+      petBurst(["🐾","♥","✨"],7);
       toast("夥伴換成"+ANIMALS[id].label+"了 🐾");
     });
   });
-  /* 點柴犬一下：開心連跳＋輪流汪汪打招呼 */
-  var barkPhrases=["汪！加油！","汪汪！","陪你讀書！","你最棒！","再摸一下！"];
-  var barkIndex=0;
-  function playWithShiba(){
-    if(state.pet.animal!=="shiba") return;
-    var t=$("shiba-bark-text");
-    if(t){
-      t.textContent=barkPhrases[barkIndex%barkPhrases.length];
-      barkIndex++;
-    }
-    petSceneAnimation("shiba-play",1400);
-  }
-  var shibaHit=$("shiba-hit");
-  if(shibaHit){
-    shibaHit.addEventListener("click",playWithShiba);
-    shibaHit.addEventListener("keydown",function(e){
-      if(e.key==="Enter"||e.key===" "){
-        e.preventDefault(); playWithShiba();
-      }
-    });
-  }
+  /* 點寵物一下：開心連跳＋對話泡泡打招呼（觸控區在場景上層） */
+  initPetInteractions();
   $("pet-name-input").addEventListener("input",function(){
     state.pet.name=this.value.trim().slice(0,12)||ANIMALS[state.pet.animal].defaultName;
     Array.prototype.forEach.call(document.querySelectorAll(".pet-name"),function(el){
@@ -4646,8 +5348,17 @@ function initPet(){
     if(state.pet.fedBonusByDate[today]==null)
       state.pet.fedBonusByDate[today]=((state.pet.fedByDate[today]-1)*12);
     state.pet.fedBonusByDate[today]+=food.nutrition;
+    var feedBtn=$("btn-feed");
+    wakePet(true);
     renderAll();
-    petEatAnimation();
+    flyFoodToBowl(food.icon,feedBtn);
+    setTimeout(petEatAnimation,petReducedMotion()?0:620);
+    setTimeout(function(){
+      petSpeech(petPhrase("yummy"),2600);
+      spawnPetParticles(58,52,["♥","✨"],5);
+    },petReducedMotion()?60:900);
+    addBond(3);
+    if(navigator.vibrate) navigator.vibrate([10,45,16]);
     toast(state.pet.name+"吃了"+food.icon+" "+food.name+
       "，營養 +"+food.nutrition+"，吃得好滿足！");
   });
