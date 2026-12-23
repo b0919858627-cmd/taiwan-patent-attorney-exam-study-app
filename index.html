@@ -276,6 +276,17 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:2.5rem}
   font-size:.88rem;line-height:1.65;animation:rise .35s both}
 .explain b{color:var(--teal)}
 .explain .kw{color:var(--red);font-weight:700}
+.src-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;
+  padding-top:9px;border-top:1px dashed var(--line)}
+.src-list .src-title{font-size:.78rem;font-weight:900;color:var(--muted)}
+.src-chip{display:inline-block;border:1px solid var(--line);border-radius:999px;
+  padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--teal);
+  text-decoration:none;line-height:1.5;transition:all .18s}
+.src-chip:hover{border-color:var(--teal);background:var(--teal-soft)}
+.verify-source-box{background:var(--bg);border-radius:14px;padding:13px 16px;
+  margin-bottom:14px;font-size:.87rem;line-height:1.75}
+.verify-source-box b{color:var(--teal)}
+.verify-source-box .src-list{border-top:none;padding-top:4px;margin-top:4px}
 .eng-score{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;
   font-weight:900}
 .eng-score .spacer{flex:1}
@@ -989,6 +1000,18 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
   <section id="verify">
     <div class="sec-head"><h2>讀熟驗證</h2><p>讀完不等於讀熟。選一章，先閉書回想、再自我檢核、最後做小測驗，三關過了才算真的讀進去；分數太低的章節會自動列進待加強清單。</p></div>
     <div class="card">
+      <div class="verify-source-box">
+        <b>答案依據怎麼查證</b>：驗證題共 57 題，2026/12/23 逐題對照現行法規、司法院公開判決與考選部試題／命題大綱。作答後每題解析下方都有「依據」連結可點開核對——法規題以現行條文為準，判決只作裁判例證；普通物理化學與選試科目沒有對應判決，改以命題大綱範圍＋解析中的公式原理為準，不硬套。題目本身是依歷屆出題方向自編的練習題，不是歷屆原題；法規若修法，請以連結的現行條文為準。
+        <div class="src-list"><span class="src-title">查證入口</span>
+          <a class="src-chip" href="https://db.lawbank.com.tw/FLAW/" target="_blank" rel="noopener">法源法律網｜法規查詢</a>
+          <a class="src-chip" href="https://law.moea.gov.tw/LawContent.aspx?id=FL011249" target="_blank" rel="noopener">經濟部｜專利法全文</a>
+          <a class="src-chip" href="https://www.tipo.gov.tw/tw/tipo1/241.html" target="_blank" rel="noopener">智慧財產局｜電子申請 FAQ</a>
+          <a class="src-chip" href="https://www.tipo.gov.tw/tw/patents/998-66037.html" target="_blank" rel="noopener">智慧財產局｜專利審查基準</a>
+          <a class="src-chip" href="https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&amp;code=114130&amp;c=703&amp;s=0401&amp;q=1" target="_blank" rel="noopener">考選部｜114 年專利法規試題</a>
+          <a class="src-chip" href="https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=A&amp;code=114130" target="_blank" rel="noopener">考選部｜114 年更正答案清冊</a>
+          <a class="src-chip" href="https://wwwc.moex.gov.tw/mAIn/content/wHandMenuFile.ashx?file_id=2078" target="_blank" rel="noopener">考選部｜專利師命題大綱</a>
+        </div>
+      </div>
       <div class="stat-row">
         <div class="stat"><b id="vf-count">0</b><span>已驗證次數</span></div>
         <div class="stat"><b id="vf-avg">–</b><span>平均分數</span></div>
@@ -1735,7 +1758,7 @@ html[data-mode="app"] .pet-stats{grid-template-columns:repeat(2,1fr)}
   <footer>
     應試科目與題型依<a href="https://law.exam.gov.tw/LawContent.aspx?id=FL044924" target="_blank" rel="noopener">專門職業及技術人員高等考試專利師考試規則</a>第 6 條；考試與報名日期為預定，正式公告以考選部為準。<br>
     章節切分是備考用的整理方式，實際範圍請對照你的參考書與審查基準原文。<br>
-    排程略過的國定假日（含補假）依行政院人事行政總處辦公日曆表內建至 2027 年考試前，之後的年份暫先略過六日，待辦公日曆表公告後再補；專業英文與讀熟驗證測驗為依歷屆出題方向自編的練習題，非歷屆原題。
+    排程略過的國定假日（含補假）依行政院人事行政總處辦公日曆表內建至 2027 年考試前，之後的年份暫先略過六日，待辦公日曆表公告後再補；專業英文與讀熟驗證測驗為依歷屆出題方向自編的練習題，非歷屆原題；驗證題答案已逐題對照現行法規、公開判決與考選部試題／命題大綱，解析下方附依據連結，理工與選試題以命題大綱與基本原理為準。法規查證入口：<a href="https://db.lawbank.com.tw/FLAW/" target="_blank" rel="noopener">法源法律網法規查詢</a>、<a href="https://www.tipo.gov.tw/tw/tipo1/241.html" target="_blank" rel="noopener">智慧財產局電子申請 FAQ</a>。
   </footer>
 </div>
 <nav class="appbar" aria-label="App 底部選單">
@@ -2502,18 +2525,18 @@ var ENG_QUIZ=[
   kw:"invention 20 / utility model 10 / design 15"},
  {q:"A request for substantive examination of an invention patent application must be filed within:",
   opts:["One year from publication","Three years from the filing date","Five years from the filing date","Six months from the office action"],a:1,
-  why:"專利法第 37 條：申請人應於申請日後 3 年內申請實體審查，逾期未申請視為撤回。",
+  why:"專利法第 38 條：任何人得於申請日後 3 年內申請實體審查，逾期未申請視為撤回。第 37 條是 18 個月公開，不要混。",
   kw:"substantive examination = 3 years"},
  {q:"Which of the following statements about invalidation of a patent in Taiwan is correct?",
   opts:["Only an interested party may file an invalidation action",
         "Any person may file an invalidation action against a granted patent",
         "Invalidation takes effect only from the date of the decision",
         "An invalidation action must be filed within five years after grant"],a:1,
-  why:"舉發採公眾審查：任何人均得提起；撤銷確定後專利權視為自始不存在（溯及效力），不是只向後失效。",
+  why:"專利法第 71 條原則上任何人均得提起舉發，但權利歸屬等第 1 項第 3 款事由限利害關係人；第 82 條第 3 項：撤銷確定後專利權視為自始不存在，不是只向後失效。",
   kw:"any person / retroactive effect"},
  {q:"In interpreting the scope of a claim, which evidence is given priority?",
   opts:["Expert testimony","Dictionaries and treatises","Intrinsic evidence such as the specification and prosecution history","The accused product itself"],a:2,
-  why:"請求項解釋以內部證據（說明書、圖式、審查歷程）為優先，外部證據（專家證言、辭典）僅輔助。114 年申論就考這題。",
+  why:"請求項解釋以內部證據（說明書、圖式、審查歷程）為優先，外部證據（專家證言、辭典）僅輔助，是申論常考方向。",
   kw:"intrinsic evidence first"},
  {q:"Under the doctrine of equivalents, an accused product infringes when it performs:",
   opts:["The same function, in substantially the same way, to achieve substantially the same result",
@@ -2524,7 +2547,7 @@ var ENG_QUIZ=[
   kw:"function – way – result"},
  {q:"After a patented product is sold by the patentee or with the patentee's consent, the patent right over that product is generally:",
   opts:["Extended for five years","Exhausted","Transferred to the buyer","Converted into a compulsory license"],a:1,
-  why:"權利耗盡原則：經專利權人同意販賣後，其後使用、轉售不受專利權效力拘束（專利法第 59 條）。",
+  why:"專利法第 59 條第 1 項第 6 款權利耗盡：專利權人所製造或經其同意製造之專利物販賣後，使用或再販賣該物不在專利權效力所及範圍。",
   kw:"exhaustion after authorized sale"},
  {q:"The so-called Bolar exception in Taiwan allows a generic drug maker to:",
   opts:["Sell the drug before the patent expires",
@@ -2534,19 +2557,19 @@ var ENG_QUIZ=[
   why:"專利法第 60 條：為取得藥品查驗登記許可所進行之研究、試驗，不受專利權效力拘束；但不能提前上市販賣。",
   kw:"Bolar = trials for registration only"},
  {q:"For an invention made by an employee in the course of employment, in the absence of a contrary agreement, the right to apply for a patent belongs to:",
-  opts:["The employee","The employer, while the employee is entitled to a reward","The government","Both parties jointly in all cases"],a:1,
-  why:"專利法第 7 條：職務上發明，專利申請權及專利權歸僱用人，受僱人有受獎勵之權利；契約另有約定從其約定。",
-  kw:"employer owns, employee rewarded"},
+  opts:["The employee","The employer, who shall pay the employee appropriate remuneration","The government","Both parties jointly in all cases"],a:1,
+  why:"專利法第 7 條第 1 項：職務上發明之專利申請權及專利權歸僱用人，僱用人應給予受僱人適當之報酬；契約另有約定者從其約定。",
+  kw:"employer owns, appropriate remuneration"},
  {q:"For willful patent infringement, the court may award damages up to:",
   opts:["The actual loss only","Two times the loss","Three times the loss","Ten times the loss"],a:2,
-  why:"專利法第 97 條：故意侵害得酌定損害額 3 倍以下之懲罰性賠償。看到 willful 就想 three times。",
+  why:"專利法第 97 條第 2 項：故意侵害時，法院得因被害人請求酌定損害額以上之賠償，但不得超過已證明損害額之 3 倍。看到 willful 就想 three times。",
   kw:"willful = up to treble damages"},
  {q:"Which statement about utility model patents in Taiwan is correct?",
   opts:["They undergo substantive examination before grant",
         "They are granted after formality examination, and a technical report may be requested",
         "Their term is twenty years from filing",
         "They protect methods of manufacture"],a:1,
-  why:"新型採形式審查，核准後可申請新型專利技術報告；期限 10 年，保護物品形狀、構造或組合，不及於方法。",
+  why:"新型採形式審查，公告後任何人得申請技術報告（第 115 條），未提示報告不得警告行使權利（第 116 條）；期限 10 年，保護物品形狀、構造或組合，不及於方法。",
   kw:"formality examination / technical report"},
  {q:"In claim drafting, the transition term “comprising” is generally understood to be:",
   opts:["Closed-ended, excluding additional elements","Open-ended, allowing additional elements","Limited to the preferred embodiment","A means-plus-function limitation"],a:1,
@@ -2557,14 +2580,14 @@ var ENG_QUIZ=[
         "The corresponding structure disclosed in the specification and its equivalents",
         "Only the structure shown in the drawings",
         "The abstract's description of the function"],a:1,
-  why:"功能性界定請求項，解釋時限於說明書所揭露之結構、材料或動作及其均等範圍（專利法施行細則第 18 條）。",
+  why:"功能性界定請求項，解釋時應包含說明書所敘述對應功能之結構、材料或動作及其均等範圍（專利法施行細則第 19 條第 4 項，不是第 18 條）。",
   kw:"limited to disclosed structure + equivalents"},
  {q:"Which statement about the Patent Cooperation Treaty (PCT) and Taiwan is correct?",
   opts:["Taiwan is a contracting state of the PCT",
         "A PCT application can enter the national phase in Taiwan directly",
         "Taiwan is not a PCT contracting state, so applicants must file in Taiwan claiming priority",
         "PCT applications are examined by the Taiwan Intellectual Property Office"],a:2,
-  why:"臺灣非 PCT 締約國，不能直接進入國家階段；要進臺灣須在優先權期間內另行申請並主張優先權。",
+  why:"臺灣非 PCT 締約國，不能指定臺灣進入國家階段；須另向智慧局申請，符合第 28 條資格的 PCT 案得作為優先權基礎，但要在優先權期間內依法主張。",
   kw:"Taiwan is NOT a PCT contracting state"},
  {q:"For pharmaceutical or agrochemical patents, the patent term extension in Taiwan may not exceed:",
   opts:["Two years","Three years","Five years","Ten years"],a:2,
@@ -2611,10 +2634,10 @@ var ENG_QUIZ=[
   why:"單一性：申請案應屬於一個發明概念，或有特殊技術特徵相互關聯的一組發明；不符者應分割申請。",
   kw:"single general inventive concept"},
  {q:"Restoration of rights after missing a statutory time limit in Taiwan generally requires that the failure was:",
-  opts:["Due to a business decision","Unintentional, and restoration is requested promptly after the cause ceases",
+  opts:["Due to a business decision","Due to a natural disaster or a cause not attributable to the applicant, requested within 30 days after the cause ceases",
         "Approved by the other party","Within ten years after the deadline"],a:1,
-  why:"專利法第 17 條：非因故意遲誤法定期間，原因消滅後 30 日內得申請回復原狀；遲誤逾 1 年不得申請。",
-  kw:"unintentional + 30 days after cause ceases"}
+  why:"專利法第 17 條第 2 項：因天災或不可歸責於己之事由遲誤法定期間，原因消滅後 30 日內得申請回復原狀；遲誤逾 1 年不得申請，同條另有不適用期間。",
+  kw:"not attributable + 30 days after cause ceases"}
 ];
 function speakEN(text, rate){
   if(!("speechSynthesis" in window)){ toast("這個瀏覽器不支援朗讀，可以自己大聲唸出來"); return; }
@@ -2740,174 +2763,221 @@ var VERIFY_RECALL_HINT={
   elective:"閉上書，寫下這一章的定義、公式或原理，再想一個例題或應用的推導步驟。",
   practice:"閉上書，寫下這一章的書狀／請求項結構與注意事項，期限數字也要寫出來。"
 };
+/* 驗證題依據登錄表（2026/12/23 逐題查證）：法規題以現行條文為準，
+   公開判決只作裁判例證，試題／命題大綱用來對照出題範圍；
+   理工與選試題不硬套判決，以命題大綱範圍＋解析中的基本原理為準。
+   本站題目為自編練習題，非歷屆原題。 */
+var VERIFY_SOURCES={
+ lawFull:{label:"法規｜專利法全文（經濟部）",url:"https://law.moea.gov.tw/LawContent.aspx?id=FL011249"},
+ art22:{label:"法規｜專利法第 22 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=22"},
+ art38:{label:"法規｜專利法第 38 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=38"},
+ art52:{label:"法規｜專利法第 52 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=52"},
+ art59:{label:"法規｜專利法第 59 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=59"},
+ art71:{label:"法規｜專利法第 71 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=71"},
+ art97:{label:"法規｜專利法第 97 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=97"},
+ art135:{label:"法規｜專利法第 135 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=135"},
+ rules18:{label:"法規｜專利法施行細則第 18 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070008&flno=18"},
+ rules19:{label:"法規｜專利法施行細則第 19 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070008&flno=19"},
+ appeal14:{label:"法規｜訴願法第 14 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030020&flno=14"},
+ litigation106:{label:"法規｜行政訴訟法第 106 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030154&flno=106"},
+ state8:{label:"法規｜國家賠償法第 8 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0020004&flno=8"},
+ proc92:{label:"法規｜行政程序法第 92 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=92"},
+ proc102:{label:"法規｜行政程序法第 102 條",url:"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=102"},
+ tipoGuide:{label:"審查基準｜智慧局專利審查基準",url:"https://www.tipo.gov.tw/tw/patents/998-66037.html"},
+ tipoPriority:{label:"智慧局｜優先權與優惠期指引",url:"https://www.tipo.gov.tw/tw/patents/997-33475.html"},
+ tipoPCT:{label:"智慧局｜PCT 說明（臺灣非締約國）",url:"https://www.tipo.gov.tw/tw/patents/546-47237.html"},
+ syllabus:{label:"命題大綱｜考選部專利師命題大綱",url:"https://wwwc.moex.gov.tw/mAIn/content/wHandMenuFile.ashx?file_id=2078"},
+ exam114law:{label:"試題對照｜114 年專利法規試題",url:"https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=114130&c=703&s=0401&q=1"},
+ exam114ans:{label:"試題對照｜114 年測驗式試題更正答案",url:"https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=A&code=114130"},
+ jGraceDecl:{label:"公開判決｜智商法院 111 年度民專訴字第 25 號",url:"https://judgment.judicial.gov.tw/FILES/IPCV/111%2c%e6%b0%91%e5%b0%88%e8%a8%b4%2c25%2c20220728%2c3.pdf"},
+ jRevoke:{label:"公開判決｜智慧財產法院 103 年度民專上字第 18 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=IPCV%2c103%2c%e6%b0%91%e5%b0%88%e4%b8%8a%2c18%2c20160331%2c3&fname=%e6%99%ba%e6%85%a7%e8%b2%a1%e7%94%a2%e6%b3%95%e9%99%a2103+%e5%b9%b4%e5%ba%a6%e6%b0%88%e4%b8%8a%e5%ad%97%e7%ac%ac+18+%e8%99%9f%e6%b0%91%e4%ba%8b%e5%88%a4%e6%b1%ba&lawpara="},
+ jEmployee:{label:"公開判決｜智商法院 108 年度民專上字第 36 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=IPCV,108,民專上,36,20220224,3"},
+ jDamages:{label:"公開判決｜智慧財產法院 105 年度民專訴字第 44 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=IPCV%2c105%2c%e6%b0%88%e8%a8%b4%2c44%2c20170728%2c2&fname=%e6%99%ba%e6%85%a7%e8%b2%a1%e7%94%a2%e6%b3%95%e9%99%a2+105+%e5%b9%b4%e5%ba%a6%e6%b0%88%e8%a8%b4%e5%ad%97%e7%ac%ac+44+%e8%99%9f%e6%b0%91%e4%ba%8b%e5%88%a4%e6%b1%ba&lawpara="},
+ jExhaust:{label:"公開判決｜智商法院 113 年度民著訴字第 21 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=IPCV%2C113%2C%E6%B0%91%E8%91%97%E8%A8%B4%2C21%2C20240916%2C1"},
+ jAppealPeriod:{label:"公開判決｜臺北高等行政法院 113 年度地訴字第 404 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPTA%2C113%2C%E5%9C%B0%E8%A8%B4%2C404%2C20260128%2C2"},
+ jLitPeriod:{label:"公開判決｜臺北高等行政法院 114 年度訴字第 399 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPBA,114,訴,399,20250630,1"},
+ jState:{label:"公開判決｜臺南地方法院 113 年度南國小字第 2 號",url:"https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TNEV%2C113%2C%E5%8D%97%E5%9C%8B%E5%B0%8F%2C2%2C20250207%2C1"},
+ jAdminAct:{label:"公開判決｜臺北高等行政法院 112 年度訴字第 543 號",url:"https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TPBA%2c112%2c%e8%a8%b4%2c543%2c20240718%2c1"},
+ jInvalidRoute:{label:"公開判決｜智商法院 114 年度行專訴字第 25 號",url:"https://judgment.judicial.gov.tw/FILES/IPCA/114%2c%e8%a1%8c%e5%b0%88%e8%a8%b4%2c25%2c20251211%2c3.pdf"},
+ jHearing:{label:"公開判決｜臺北高等行政法院 105 年度訴字第 1491 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=TPBA%2c105%2c%e8%a8%b4%2c1491%2c20170420%2c1&fname=%e8%87%ba%e5%8c%97%e9%ab%98%e7%ad%89%e8%a1%8c%e6%94%bf%e6%b3%95%e9%99%a2105+%e5%b9%b4%e5%ba%a6%e8%a8%b4%e5%ad%97%e7%ac%ac+1491+%e8%99%9f%e5%88%a4%e6%b1%ba&lawpara="},
+ jInventive:{label:"公開判決｜智慧財產法院 102 年度行專訴字第 128 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=IPCA%2C102%2C%E8%A1%8C%E5%B0%88%E8%A8%B4%2C128%2C20140820%2C3&ot=print"},
+ jNovelty:{label:"公開判決｜智慧財產法院 106 年度行專訴字第 37 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=IPCA%2c106%2c%e8%a1%8c%e5%b0%88%e8%a8%b4%2c37%2c20171123%2c3&fname=%e6%99%ba%e6%85%a7%e8%b2%a1%e7%94%a2%e6%b3%95%e9%99%a2106+%e5%b9%b4%e5%ba%a6%e8%a1%8c%e5%b0%88%e8%a8%b4%e5%ad%97%e7%ac%ac+37+%e8%99%9f%e5%88%a4%e6%b1%ba&lawpara="},
+ jAmend:{label:"公開判決｜智商法院 111 年度行專訴字第 75 號",url:"https://judgment.judicial.gov.tw/FILES/IPCA/111%2c%e8%a1%8c%e5%b0%88%e8%a8%b4%2c75%2c20230713%2c2.pdf"},
+ jUtility:{label:"公開判決｜智商法院 114 年度民公訴字第 3 號",url:"https://judgment.judicial.gov.tw/FILES/IPCV/114%2c%e6%b0%91%e5%85%ac%e8%a8%b4%2c3%2c20250512%2c1.pdf"},
+ jDesign:{label:"公開判決｜智商法院 111 年度民專訴字第 38 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=IPCV%2C111%2C%E6%B0%91%E5%B0%88%E8%A8%B4%2C38%2C20221115%2C2"},
+ jIndustrial:{label:"公開判決｜最高行政法院 112 年度上字第 115 號",url:"https://judgment.judicial.gov.tw/FILES/TPAA/112%2c%e4%b8%8a%2c115%2c20230427%2c1.pdf"},
+ jDependent:{label:"公開判決｜智慧財產法院 105 年度民專訴字第 69 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=IPCV%2c105%2c%e6%b0%88%e5%b0%88%e8%a8%b4%2c69%2c20161228%2c2&fname=%e6%99%ba%e6%85%a7%e8%b2%a1%e7%94%a2%e6%b3%95%e9%99%a2+105+%e5%b9%b4%e5%ba%a6%e6%b0%88%e5%b0%88%e8%a8%b4%e5%ad%97%e7%ac%ac+69+%e8%99%9f%e6%b0%91%e4%ba%8b%e5%88%a4%e6%b1%ba&lawpara="},
+ jMeans:{label:"公開判決｜最高法院 106 年度台上字第 1359 號",url:"https://judgment.judicial.gov.tw/EXPORTFILE/ExportToPdf.aspx?type=JD&id=TPSV%2c106%2c%e5%8f%b0%e4%b8%8a%2c1359%2c20180307%2c1&fname=%e6%9c%80%e9%ab%98%e6%b3%95%e9%99%a2+106+%e5%b9%b4%e5%ba%a6%e5%8f%b0%e4%b8%8a%e5%ad%97%e7%ac%ac+1359+%e8%99%9f%e6%b0%91%e4%ba%8b%e5%88%a4%e6%b1%ba&lawpara="},
+ jClaimScope:{label:"公開判決｜智慧財產法院 107 年度民專訴字第 63 號",url:"https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=IPCV%2C107%2C%E6%B0%91%E5%B0%88%E8%A8%B4%2C63%2C20190709%2C3"}
+};
 var VERIFY_QUIZ={
 law:[
  {ch:"審查、核准與公告",q:"發明、新型、設計專利的專利權期限，依序是申請日後幾年屆滿？",
   opts:["20 年、10 年、15 年","20 年、12 年、10 年","15 年、10 年、20 年","25 年、10 年、15 年"],a:0,
-  why:"專利法第 52、114、135 條：發明 20 年、新型 10 年、設計 15 年，三個數字成組記。",
-  kw:"發明 20／新型 10／設計 15"},
+  why:"專利法第 52 條第 3 項、第 114 條、第 135 條：發明 20 年、新型 10 年、設計 15 年，均自申請日起算，三個數字成組記。",
+  kw:"發明 20／新型 10／設計 15",src:["art52","art135","lawFull","exam114law"]},
  {ch:"申請程序與文件",q:"發明專利申請實體審查的期限與逾期效果是？",
   opts:["申請日後 1 年內，逾期視為撤回","公開日後 3 年內，逾期罰鍰","申請日後 3 年內，逾期未申請視為撤回","核准公告後 3 年內，逾期專利權消滅"],a:2,
-  why:"專利法第 37 條：應於申請日後 3 年內申請實體審查，逾期未申請者，該申請案視為撤回。",
-  kw:"實體審查：申請日後 3 年，逾期視為撤回"},
- {ch:"發明專利要件",q:"發明公開後，優惠期（不喪失新穎性）的期間是多久？",
+  why:"專利法第 38 條：任何人得於申請日後 3 年內申請實體審查，逾期未申請者，該申請案視為撤回。第 37 條是申請日後 18 個月公開，兩條不要混。",
+  kw:"實體審查：申請日後 3 年，逾期視為撤回",src:["art38","exam114law"]},
+ {ch:"發明專利要件",q:"發明因申請人本意或非本意公開後，優惠期（不喪失新穎性）的期間是多久？",
   opts:["公開後 6 個月內申請","公開後 12 個月內申請","公開後 18 個月內申請","沒有優惠期，公開即喪失新穎性"],a:1,
-  why:"專利法第 22 條第 3 項：公開後 12 個月內申請，不視為喪失新穎性、進步性；但申請人仍應主動聲明並檢附證明文件。",
-  kw:"優惠期 12 個月"},
+  why:"專利法第 22 條第 3 項：因申請人本意或非本意公開後 12 個月內申請者，不視為喪失新穎性、進步性；但第 4 項排除因申請專利而於國內外專利公報公開且出於申請人本意者。現行法不以申請時聲明為要件，有爭議時仍須舉證公開事實與期間。",
+  kw:"優惠期 12 個月",src:["art22","tipoPriority","jGraceDecl"]},
  {ch:"舉發與撤銷",q:"關於專利舉發，下列何者正確？",
-  opts:["只有利害關係人可以提起舉發","任何人均得提起舉發，撤銷確定後專利權視為自始不存在","舉發只能在核准公告後 5 年內提起","撤銷確定後，專利權只向後失效"],a:1,
-  why:"舉發採公眾審查，任何人均得為之；撤銷確定者，專利權之效力視為自始不存在（溯及效力）。",
-  kw:"任何人得舉發／撤銷溯及自始不存在"},
+  opts:["只有利害關係人可以提起舉發","原則上任何人均得提起舉發，撤銷確定後專利權視為自始不存在","舉發只能在核准公告後 5 年內提起","撤銷確定後，專利權只向後失效"],a:1,
+  why:"專利法第 71 條第 1 項原則上任何人均得提起舉發，但第 2 項規定以第 1 項第 3 款（權利歸屬等）事由舉發者限利害關係人；第 82 條第 3 項：撤銷確定者，專利權之效力視為自始不存在。",
+  kw:"任何人得舉發／撤銷溯及自始不存在",src:["art71","lawFull","jRevoke"]},
  {ch:"總則與專利權主體",q:"受僱人職務上之發明，契約未另有約定時，專利申請權歸誰？",
-  opts:["歸受僱人，僱用人得無償實施","歸僱用人，受僱人有受獎勵之權利","歸國家所有","由雙方共有"],a:1,
-  why:"專利法第 7 條：職務上發明之專利申請權及專利權歸僱用人，受僱人有受獎勵之權利；契約另有約定從其約定。",
-  kw:"職務發明歸僱用人，受僱人受獎勵"},
+  opts:["歸受僱人，僱用人得無償實施","歸僱用人，僱用人應給予受僱人適當之報酬","歸國家所有","由雙方共有"],a:1,
+  why:"專利法第 7 條第 1 項：受僱人職務上所完成之發明、新型或設計，其專利申請權及專利權歸僱用人，僱用人應給予受僱人適當之報酬；契約另有約定者，從其約定。",
+  kw:"職務發明歸僱用人＋適當報酬（第 7 條）",src:["lawFull","jEmployee"]},
  {ch:"專利權侵害與救濟",q:"故意侵害專利權，法院得酌定損害額幾倍以下之賠償？",
   opts:["2 倍","3 倍","5 倍","10 倍"],a:1,
-  why:"專利法第 97 條：侵害行為屬故意者，法院得酌定損害額 3 倍以下之賠償。",
-  kw:"故意侵害：3 倍以下懲罰性賠償"},
- {ch:"專利權效力與限制",q:"專利物品經專利權人同意販賣後，買受人轉售該物品的法律效果是？",
+  why:"專利法第 97 條第 2 項：侵害行為屬故意者，法院得因被害人之請求，依侵害情節酌定損害額以上之賠償，但不得超過已證明損害額之 3 倍。",
+  kw:"故意侵害：3 倍以下懲罰性賠償",src:["art97","jDamages"]},
+ {ch:"專利權效力與限制",q:"專利權人所製造或經其同意製造之專利物販賣後，買受人使用或再販賣該物的法律效果是？",
   opts:["仍侵害專利權","專利權耗盡，轉售不受專利權效力拘束","買受人取得專利權","專利權人得請求強制授權"],a:1,
-  why:"專利法第 59 條權利耗盡原則：經同意販賣後，該物品之使用、再販賣不受專利權效力所及。",
-  kw:"權利耗盡（第 59 條）"}
+  why:"專利法第 59 條第 1 項第 6 款權利耗盡：專利權人所製造或經其同意製造之專利物販賣後，使用或再販賣該物者，不在專利權效力所及範圍，製造、販賣不以國內為限。",
+  kw:"權利耗盡（第 59 條）",src:["art59","jExhaust"]}
 ],
 admin:[
  {ch:"訴願制度",q:"提起訴願的法定期間是？",
-  opts:["行政處分送達之次日起 30 日內","行政處分送達之次日起 2 個月內","行政處分作成之日起 30 日內","知悉行政處分之日起 1 年內"],a:0,
+  opts:["行政處分達到或公告期滿之次日起 30 日內","行政處分送達之次日起 2 個月內","行政處分作成之日起 30 日內","知悉行政處分之日起 1 年內"],a:0,
   why:"訴願法第 14 條：訴願之提起，應自行政處分達到或公告期滿之次日起 30 日內為之。",
-  kw:"訴願期間 30 日"},
+  kw:"訴願期間 30 日",src:["appeal14","jAppealPeriod"]},
  {ch:"行政訴訟種類",q:"不服訴願決定提起撤銷訴訟，起訴期間是？",
   opts:["訴願決定書送達後 30 日內","訴願決定書送達後 2 個月內","訴願決定作成後 6 個月內","隨時都可以"],a:1,
-  why:"行政訴訟法第 106 條：撤銷訴訟應於訴願決定書送達後 2 個月之不變期間內提起；撤銷訴訟並採訴願前置主義。",
-  kw:"撤銷訴訟：訴願前置＋2 個月不變期間"},
+  why:"行政訴訟法第 4 條採訴願前置（法律另有規定除外）；第 106 條：撤銷訴訟應於訴願決定書送達後 2 個月之不變期間內提起，自訴願決定書送達後已逾 3 年者不得提起。",
+  kw:"撤銷訴訟：訴願前置＋2 個月不變期間",src:["litigation106","jLitPeriod"]},
  {ch:"國家賠償",q:"國家賠償請求權的消滅時效是？",
   opts:["自知有損害時起 1 年，損害發生時起 3 年","自知有損害時起 2 年，損害發生時起 5 年","自知有損害時起 5 年，損害發生時起 10 年","沒有時效限制"],a:1,
   why:"國家賠償法第 8 條：賠償請求權自請求權人知有損害時起 2 年不行使而消滅；自損害發生時起逾 5 年者亦同。",
-  kw:"國賠時效 2 年／5 年"},
+  kw:"國賠時效 2 年／5 年",src:["state8","jState"]},
  {ch:"行政處分",q:"下列何者是「行政處分」的核心特徵？",
   opts:["行政機關對不特定多數人發布的抽象規範","行政機關就公法上具體事件所為，對外直接發生法律效果之單方行政行為","行政機關與人民簽訂的契約","行政機關內部的業務指示"],a:1,
-  why:"行政程序法第 92 條：行政處分是就公法上具體事件所為之決定或其他公權力措施，對外直接發生法律效果之單方行政行為；抽象規範是法規命令。",
-  kw:"具體事件＋對外直接發生法律效果"},
+  why:"行政程序法第 92 條第 1 項：行政處分是就公法上具體事件所為之決定或其他公權力措施，對外直接發生法律效果之單方行政行為；第 2 項一般處分之相對人依一般性特徵可得確定。抽象規範是法規命令。",
+  kw:"具體事件＋對外直接發生法律效果",src:["proc92","jAdminAct"]},
  {ch:"專利行政救濟實務",q:"不服專利舉發審定（撤銷專利權）的救濟路徑是？",
   opts:["直接向民事法院起訴","先提起訴願，不服訴願決定再向智慧財產及商業法院提起行政訴訟","向專利專責機關申請再審查即可終局決定","向公平交易委員會申訴"],a:1,
-  why:"專利行政救濟採訴願前置：先向經濟部訴願，不服再向智慧財產及商業法院提起行政訴訟。",
-  kw:"訴願 → 智慧財產及商業法院行政訴訟"},
+  why:"專利行政救濟採訴願前置：不服舉發審定，先於 30 日內向經濟部提起訴願，不服訴願決定，再於 2 個月內向智慧財產及商業法院提起行政訴訟。",
+  kw:"訴願 → 智慧財產及商業法院行政訴訟",src:["appeal14","litigation106","jInvalidRoute"]},
  {ch:"行政程序法總則",q:"行政機關作成限制或剝奪人民自由或權利之行政處分前，原則上應？",
   opts:["直接作成，不必通知","給予該處分相對人陳述意見之機會","先取得法院許可","召開聽證會並經投票"],a:1,
-  why:"行政程序法第 102 條：作成限制或剝奪自由或權利之行政處分前，應給予相對人陳述意見之機會，法規另有規定或有第 103 條情形者除外。",
-  kw:"陳述意見機會（第 102 條）"}
+  why:"行政程序法第 102 條：作成限制或剝奪自由或權利之行政處分前，應給予相對人陳述意見之機會；但已依第 39 條通知陳述、舉行聽證、法規另有規定，或有第 103 條情形者除外。",
+  kw:"陳述意見機會（第 102 條）",src:["proc102","jHearing"]}
 ],
 exam:[
  {ch:"進步性判斷",q:"進步性的判斷標準是？",
-  opts:["與先前技術完全不同即具進步性","所屬技術領域中具有通常知識者，依先前技術顯能輕易完成者，不具進步性","必須是突破性的重大發明","只要有商業上的成功即具進步性"],a:1,
-  why:"專利法第 22 條第 2 項：發明為所屬技術領域中具有通常知識者依先前技術顯能輕易完成者，不得取得發明專利。商業成功只是輔助性判斷因素。",
-  kw:"通常知識者＋顯能輕易完成"},
+  opts:["與先前技術完全不同即具進步性","所屬技術領域中具有通常知識者，依申請前先前技術所能輕易完成者，不具進步性","必須是突破性的重大發明","只要有商業上的成功即具進步性"],a:1,
+  why:"專利法第 22 條第 2 項現行文字：發明為所屬技術領域中具有通常知識者依申請前之先前技術所能輕易完成者，不得取得發明專利。商業成功至多是審查基準上的輔助性考量，不能單獨證明進步性。",
+  kw:"通常知識者＋所能輕易完成（第 22 條第 2 項）",src:["art22","jInventive"]},
  {ch:"新穎性審查",q:"新穎性審查與進步性審查的關鍵差別是？",
   opts:["新穎性可組合多份引證，進步性只能用一份","新穎性以單一引證揭露全部技術特徵為準，進步性可組合多份引證","兩者完全相同","新穎性只看申請日，進步性只看公開日"],a:1,
-  why:"新穎性是單一引證比對：同一引證文件揭露全部特徵才喪失新穎性；多份引證組合是進步性的判斷方式。",
-  kw:"新穎性單一引證／進步性可組合"},
+  why:"新穎性原則上以單一先前技術揭露全部技術特徵為比對基準，不得任意拼湊不同技術內容；進步性則可組合多份先前技術，並判斷通常知識者是否有組合動機。",
+  kw:"新穎性單一引證／進步性可組合",src:["art22","jNovelty"]},
  {ch:"說明書與請求項記載",q:"請求項的記載要求，下列何者正確？",
-  opts:["請求項越廣越好，不受說明書限制","請求項應明確、簡潔，並為說明書所支持","請求項可以記載說明書未揭露的新特徵","摘要可以用來解釋請求項範圍"],a:1,
-  why:"專利法第 26 條：請求項應明確、簡潔，並為說明書所支持；摘要不得用於解釋專利權範圍。",
-  kw:"明確、簡潔、為說明書所支持"},
+  opts:["請求項越廣越好，不受說明書限制","請求項應明確、簡潔，並為說明書所支持","請求項可以記載說明書未揭露的新特徵","摘要得用來判斷揭露是否充分或是否符合專利要件"],a:1,
+  why:"專利法第 26 條第 2 項：請求項應明確、簡潔，並為說明書所支持；第 3 項：摘要不得用於判斷揭露是否充分，或申請專利之發明是否符合專利要件。",
+  kw:"明確、簡潔、為說明書所支持",src:["lawFull","tipoGuide"]},
  {ch:"修正與更正",q:"專利申請案修正的界限是？",
   opts:["可以加入申請時未揭露的新實施例","不得超出申請時說明書、申請專利範圍或圖式所揭露之範圍","核准後隨時可以擴大請求項","修正不受任何限制"],a:1,
-  why:"修正不得超出原揭露範圍是鐵則；核准後的更正更限於請求項之刪除、限縮、誤記訂正等法定事由，不得實質擴大或變更。",
-  kw:"修正不得超出原揭露範圍"},
+  why:"專利法第 43 條第 2 項：修正除誤譯之訂正外，不得超出申請時說明書、申請專利範圍或圖式所揭露之範圍。核准後更正是第 67 條的另一套制度，限於法定事由且不得實質擴大或變更公告時之申請專利範圍。",
+  kw:"修正不得超出原揭露範圍",src:["lawFull","jAmend"]},
  {ch:"新型形式審查",q:"新型專利的審查方式與技術報告的關係是？",
-  opts:["新型採實體審查，技術報告是核准要件","新型採形式審查，核准後任何人得申請新型專利技術報告","新型不經任何審查直接核准","技術報告由法院作成"],a:1,
-  why:"新型採形式審查，形式要件符合即核准；新型專利技術報告是核准後供行使權利參考，任何人均得申請。",
-  kw:"形式審查／技術報告非核准要件"},
+  opts:["新型採實體審查，技術報告是核准要件","新型採形式審查，公告後任何人得申請新型專利技術報告","新型不經任何審查直接核准","技術報告由法院作成"],a:1,
+  why:"新型依專利法第 111 至 113 條採形式審查；第 115 條：新型專利案公告後，任何人得申請技術報告；第 116 條：未提示技術報告進行警告者，不得行使新型專利權。",
+  kw:"形式審查／技術報告非核准要件",src:["lawFull","jUtility"]},
  {ch:"設計專利審查",q:"設計專利保護的標的是？",
   opts:["物品的功能與構造","物品全部或部分之形狀、花紋、色彩或其結合之外觀","製造物品的方法","物品的商標圖樣"],a:1,
-  why:"設計專利保護外觀創作（形狀、花紋、色彩或其結合），純功能性形狀不受保護；方法與構造是發明、新型的領域。",
-  kw:"設計專利保護外觀，不保護功能"},
+  why:"專利法第 121 條：設計是對物品全部或部分之形狀、花紋、色彩或其結合，透過視覺訴求之創作，應用於物品之電腦圖像及圖形化使用者介面亦屬之；第 124 條第 1 項排除純功能性之物品造形。",
+  kw:"設計專利保護外觀，不保護功能",src:["lawFull","jDesign"]},
  {ch:"產業利用性",q:"產業利用性的判斷，下列何者正確？",
   opts:["必須已經量產上市才具產業利用性","發明可供產業上利用即足，不以已實際實施為必要","只看發明人主觀上有無利用意願","藝術創作也具產業利用性"],a:1,
-  why:"產業利用性指發明在產業上能被製造或使用，不要求已實際量產；欠缺技術性、違反自然法則者不具產業利用性。",
-  kw:"可供產業上利用，不以已實施為必要"}
+  why:"專利法第 22 條本文要求發明可供產業上利用：能在產業上被製造或使用即足，不以已實際製造、使用或商品化為必要。",
+  kw:"可供產業上利用，不以已實施為必要",src:["art22","jIndustrial"]}
 ],
 sci:[
  {ch:"力學",q:"物體質量 2 kg，受淨力 10 N，依牛頓第二運動定律加速度是？",
   opts:["0.2 m/s²","5 m/s²","12 m/s²","20 m/s²"],a:1,
   why:"F＝ma，a＝F/m＝10/2＝5 m/s²。",
-  kw:"F＝ma"},
+  kw:"F＝ma",src:["syllabus"]},
  {ch:"力學",q:"物體速度變為原來的 2 倍，動能變為原來的幾倍？",
   opts:["2 倍","3 倍","4 倍","不變"],a:2,
   why:"動能 Ek＝½mv²，與速度平方成正比，速度 2 倍動能 4 倍。",
-  kw:"Ek＝½mv²"},
- {ch:"光學與近代物理",q:"同一介質中，波的頻率變為 2 倍，波長如何變化？",
+  kw:"Ek＝½mv²",src:["syllabus"]},
+ {ch:"光學與近代物理",q:"同一非色散介質（波速不變）中，波的頻率變為 2 倍，波長如何變化？",
   opts:["變為 2 倍","變為 1/2","不變","變為 4 倍"],a:1,
-  why:"波速 v＝fλ，同一介質波速固定，頻率加倍、波長減半。",
-  kw:"v＝fλ"},
+  why:"波速 v＝fλ；在波速不變的非色散介質中，頻率加倍、波長減半。色散介質的波速會隨頻率改變，不能直接套用。",
+  kw:"v＝fλ",src:["syllabus"]},
  {ch:"酸鹼與氧化還原",q:"pH＝3 的溶液，氫離子濃度是 pH＝5 溶液的幾倍？",
   opts:["2 倍","10 倍","50 倍","100 倍"],a:3,
-  why:"pH 每差 1，[H⁺] 差 10 倍；差 2 就是 100 倍。",
-  kw:"pH 差 1 → [H⁺] 差 10 倍"},
+  why:"pH＝−log a(H⁺)，以濃度近似活性時，pH 每差 1，[H⁺] 約差 10 倍；差 2 約 100 倍。",
+  kw:"pH 差 1 → [H⁺] 差 10 倍",src:["syllabus"]},
  {ch:"酸鹼與氧化還原",q:"氧化還原反應中，「氧化」是指物質？",
   opts:["得到電子","失去電子","得到質子","失去中子"],a:1,
   why:"氧化是失去電子（氧化數增加），還原是得到電子；兩者同時發生。",
-  kw:"氧化失電子／還原得電子"},
+  kw:"氧化失電子／還原得電子",src:["syllabus"]},
  {ch:"熱學",q:"理想氣體在定容下溫度（絕對溫度）變為 2 倍，壓力如何變化？",
   opts:["變為 1/2","不變","變為 2 倍","變為 4 倍"],a:2,
   why:"PV＝nRT，定容定量時 P 與絕對溫度 T 成正比，溫度 2 倍壓力 2 倍（注意要用凱氏溫度）。",
-  kw:"PV＝nRT，P∝T（絕對溫度）"},
+  kw:"PV＝nRT，P∝T（絕對溫度）",src:["syllabus"]},
  {ch:"原子結構與週期表",q:"週期表中同一族的元素，化學性質相似的主要原因是？",
   opts:["原子量相同","價電子數相同","中子數相同","電子層數相同"],a:1,
-  why:"同族元素最外層價電子數相同，化學性質相似；同週期則是電子層數相同。",
-  kw:"同族＝價電子數相同"}
+  why:"主族同族元素最外層價電子數相同，化學性質相似；同週期則是電子層數相同。過渡金屬的價電子判讀較複雜，考試先抓主族規律。",
+  kw:"同族＝價電子數相同",src:["syllabus"]}
 ],
 practice:[
  {ch:"請求項撰寫策略",q:"獨立請求項與附屬請求項的關係是？",
   opts:["附屬請求項可以擴大獨立請求項的範圍","附屬請求項記載獨立請求項的全部特徵並再加限縮，範圍較小","兩者範圍相同","附屬請求項不必依附任何請求項"],a:1,
-  why:"附屬請求項是對所依附請求項的進一步限縮，保護範圍較小；答辯時常把附屬項特徵併入獨立項來克服引證。",
-  kw:"附屬項＝限縮，範圍較小"},
+  why:"專利法施行細則第 18 條第 3 項：解釋附屬項時，應包含所依附請求項之所有技術特徵，再加其附加限縮特徵，範圍較小；答辯時常把附屬項特徵併入獨立項來克服引證。",
+  kw:"附屬項＝限縮，範圍較小",src:["rules18","jDependent"]},
  {ch:"國外申請（巴黎公約／PCT）",q:"巴黎公約優先權期間，發明／新型與設計分別是？",
   opts:["都是 12 個月","發明、新型 12 個月；設計 6 個月","發明、新型 6 個月；設計 12 個月","都是 6 個月"],a:1,
-  why:"巴黎公約：發明與新型優先權 12 個月，設計（工業設計）只有 6 個月，是常考對照點。",
-  kw:"優先權 12 個月／設計 6 個月"},
+  why:"專利法第 28 條發明優先權 12 個月，新型依第 120 條準用；設計依第 142 條準用時期間為 6 個月。智慧局指引並指出，基礎案或後申請案任一為設計時，優先權期間為 6 個月。",
+  kw:"優先權 12 個月／設計 6 個月",src:["lawFull","tipoPriority"]},
  {ch:"國外申請（巴黎公約／PCT）",q:"PCT 國際申請案要取得臺灣專利保護，正確作法是？",
   opts:["直接進入臺灣國家階段","臺灣非 PCT 締約國，須在優先權期間內另向臺灣申請並主張優先權","向 WIPO 申請即可自動在臺灣生效","臺灣專利自動延伸至 PCT 國家"],a:1,
-  why:"臺灣不是 PCT 締約國，不能進入國家階段；實務上在優先權期間內另行向智慧財產局申請並主張優先權。",
-  kw:"臺灣非 PCT 締約國，另行申請主張優先權"},
+  why:"臺灣不是 PCT 締約國，PCT 不能指定臺灣進入國家階段；須另向智慧財產局申請。符合專利法第 28 條資格的 PCT 申請案得作為優先權基礎，但仍須在優先權期間內申請並依法主張，不是自動生效。",
+  kw:"臺灣非 PCT 締約國，另行申請主張優先權",src:["tipoPCT","lawFull"]},
  {ch:"答辯審查意見",q:"收到審查意見通知指出請求項不具進步性，答辯的正確方向是？",
   opts:["加入說明書未揭露的新特徵擴大範圍","申復理由說明差異與功效，或修正限縮請求項（不得超出原揭露）","要求審查員自行舉證","撤回申請重新申請即可保留原申請日"],a:1,
-  why:"答辯兩條路：申復（論述技術特徵差異與無法輕易完成）或修正限縮；修正不得超出申請時揭露範圍。",
-  kw:"申復理由／修正限縮，不超原揭露"},
- {ch:"申請流程與期限管理",q:"非因故意遲誤法定期間，申請回復原狀的期限是？",
+  why:"專利法第 46 條第 2 項：核駁審定前應通知申請人限期申復；答辯可申復論述差異與功效，或依第 43 條修正限縮，修正不得超出申請時揭露範圍。",
+  kw:"申復理由／修正限縮，不超原揭露",src:["lawFull"]},
+ {ch:"申請流程與期限管理",q:"因天災或不可歸責於己之事由遲誤法定期間，申請回復原狀的期限是？",
   opts:["原因消滅後 30 日內，遲誤逾 1 年不得申請","原因消滅後 6 個月內，無上限","隨時都可以","原因消滅後 10 日內"],a:0,
-  why:"專利法第 17 條：非因故意遲誤者，原因消滅後 30 日內得申請回復原狀；遲誤期間已逾 1 年者，不得申請。",
-  kw:"回復原狀：30 日內／逾 1 年不得"},
+  why:"專利法第 17 條第 2 項：因天災或不可歸責於己之事由遲誤法定期間者，原因消滅後 30 日內得申請回復原狀；遲誤期間已逾 1 年者不得申請，且同條另有不適用回復原狀的期間。",
+  kw:"回復原狀：30 日內／逾 1 年不得",src:["lawFull"]},
  {ch:"請求項撰寫策略",q:"功能性界定請求項（means-plus-function）在臺灣的解釋範圍是？",
   opts:["涵蓋所有能達成該功能的手段","限於說明書所揭露之結構、材料或動作及其均等範圍","只限於圖式所示的實施例","依摘要記載解釋"],a:1,
-  why:"施行細則第 18 條：功能性界定之技術特徵，解釋時應包含說明書所揭露之結構、材料或動作及其均等範圍。",
-  kw:"功能性界定限於揭露結構＋均等"}
+  why:"專利法施行細則第 19 條第 4 項：手段功能用語或步驟功能用語，解釋時應包含說明書中所敘述對應於該功能之結構、材料或動作及其均等範圍。不是第 18 條。",
+  kw:"功能性界定限於揭露結構＋均等",src:["rules19","jMeans"]}
 ],
 lang:[
  {ch:"請求項用語與句型",q:"請求項連接詞 comprising 與 consisting of 的差別是？",
   opts:["comprising 是封閉式，consisting of 是開放式","comprising 是開放式（不排除其他元件），consisting of 是封閉式","兩者意思相同","comprising 只能用在附屬項"],a:1,
   why:"comprising（包含）是開放式連接詞，consisting of（由…組成）是封閉式，排除未記載元件。",
-  kw:"comprising 開放／consisting of 封閉"},
+  kw:"comprising 開放／consisting of 封閉",src:["tipoGuide","exam114ans"]},
  {ch:"專利文件閱讀",q:"prior art 的中文是？",
   opts:["優先權","先前技術","申請前公開","在先申請"],a:1,
   why:"prior art 是先前技術（申請日前已公開之技術）；優先權是 priority right，不要混淆。",
-  kw:"prior art＝先前技術"},
+  kw:"prior art＝先前技術",src:["syllabus","lawFull"]},
  {ch:"專利文件閱讀",q:"embodiment 在專利說明書中通常譯為？",
-  opts:["實施例","具體化身","權利範圍","技術特徵"],a:0,
-  why:"embodiment 是實施例／實施方式，如 In one embodiment…（在一實施例中…）。",
-  kw:"embodiment＝實施例"},
+  opts:["實施方式","具體化身","權利範圍","技術特徵"],a:0,
+  why:"embodiment 是實施方式，如 In one embodiment…（在一實施方式中…）；具體的例子 example 才譯為實施例，兩者不要混。",
+  kw:"embodiment＝實施方式／example＝實施例",src:["tipoGuide"]},
  {ch:"術語表整理與複習",q:"invalidation action 是指？",
   opts:["侵害訴訟","舉發（請求撤銷專利權）","強制授權申請","專利權讓與登記"],a:1,
   why:"invalidation 是舉發，請求撤銷已核准之專利權；侵害訴訟是 infringement action。",
-  kw:"invalidation＝舉發"},
+  kw:"invalidation＝舉發",src:["lawFull","syllabus"]},
  {ch:"請求項用語與句型",q:"The scope of protection is determined by the claims 這句話的意思是？",
   opts:["保護範圍由摘要決定","專利權範圍以請求項為準","保護範圍由審查員決定","請求項由說明書決定"],a:1,
-  why:"專利權範圍以請求項為準，並參酌說明書及圖式解釋（專利法第 58 條）。",
-  kw:"scope determined by the claims"},
+  why:"專利法第 58 條第 4 項：發明專利權範圍以請求項為準，解釋請求項時得審酌說明書及圖式；摘要不是決定範圍的依據。",
+  kw:"scope determined by the claims",src:["lawFull","jClaimScope"]},
  {ch:"術語表整理與複習",q:"enablement requirement 是指說明書必須？",
   opts:["記載商業實施計畫","使所屬技術領域中具有通常知識者能瞭解內容並據以實現","附上產品樣品","公開發明人的身分"],a:1,
-  why:"可據以實現要件：說明書應明確且充分揭露，使通常知識者能瞭解並據以實現該發明。",
-  kw:"enablement＝可據以實現"}
+  why:"專利法第 26 條第 1 項可據以實現要件：說明書應明確且充分揭露，使所屬技術領域中具有通常知識者能瞭解其內容，並可據以實現。",
+  kw:"enablement＝可據以實現",src:["lawFull","tipoGuide"]}
 ]
 };
 var VERIFY_ELECTIVE_QUIZ={
@@ -2915,85 +2985,85 @@ var VERIFY_ELECTIVE_QUIZ={
  {q:"二極體在順向偏壓導通時，矽二極體的順向壓降約為？",
   opts:["0 V","0.7 V","2.1 V","5 V"],a:1,
   why:"矽二極體導通壓降約 0.7 V，鍺二極體約 0.3 V。",
-  kw:"矽二極體約 0.7 V"},
+  kw:"矽二極體約 0.7 V",src:["syllabus"]},
  {q:"理想運算放大器在負回授線性工作時，兩輸入端具有什麼特性？",
   opts:["虛短與虛斷","短路與開路","電流放大無限大","輸入阻抗為零"],a:0,
   why:"負回授下 V+≈V−（虛短），且輸入電流約為零（虛斷），是分析運放電路的兩大原則。",
-  kw:"虛短＋虛斷"},
+  kw:"虛短＋虛斷",src:["syllabus"]},
  {q:"RC 電路的時間常數 τ 等於？",
   opts:["R/C","RC","R＋C","1/(RC)"],a:1,
   why:"τ＝RC，經過約 5τ 電容視為充放電完成。",
-  kw:"τ＝RC"}
+  kw:"τ＝RC",src:["syllabus"]}
 ],
 "工程力學":[
  {q:"平面靜力平衡的條件是？",
   opts:["ΣFx＝0、ΣFy＝0、ΣM＝0","只有 ΣF＝0","只有 ΣM＝0","ΣFx＝ΣFy"],a:0,
   why:"平面平衡三式：兩個力平衡加一個力矩平衡，缺一不可。",
-  kw:"ΣFx＝0、ΣFy＝0、ΣM＝0"},
+  kw:"ΣFx＝0、ΣFy＝0、ΣM＝0",src:["syllabus"]},
  {q:"軸向受力桿件的正向應力 σ 等於？",
   opts:["P×A","P/A","A/P","P×L/A"],a:1,
   why:"σ＝P/A（軸力除以截面積）；伸長量 δ＝PL/(AE)。",
-  kw:"σ＝P/A"},
+  kw:"σ＝P/A",src:["syllabus"]},
  {q:"虎克定律描述的是？",
   opts:["應力與應變在彈性範圍內成正比，σ＝Eε","力與加速度成正比","壓力與體積成反比","電流與電壓成正比"],a:0,
   why:"σ＝Eε，E 是楊氏模數，只在比例限度（彈性範圍）內成立。",
-  kw:"σ＝Eε"}
+  kw:"σ＝Eε",src:["syllabus"]}
 ],
 "生物技術":[
  {q:"PCR（聚合酶連鎖反應）的主要用途是？",
   opts:["定序蛋白質","大量複製特定 DNA 片段","培養細胞","分離抗體"],a:1,
   why:"PCR 利用 DNA 聚合酶與引子，在體外指數放大特定 DNA 片段。",
-  kw:"PCR＝放大 DNA 片段"},
+  kw:"PCR＝放大 DNA 片段",src:["syllabus"]},
  {q:"限制酶（restriction enzyme）的作用是？",
   opts:["連接 DNA 片段","在特定序列切斷 DNA","合成 RNA","分解蛋白質"],a:1,
   why:"限制酶辨識特定鹼基序列並切斷 DNA，是基因工程剪切工具；連接 DNA 用連接酶（ligase）。",
-  kw:"限制酶切 DNA／連接酶接 DNA"},
+  kw:"限制酶切 DNA／連接酶接 DNA",src:["syllabus"]},
  {q:"抗體與抗原結合的專一性主要來自？",
   opts:["抗體的 Fc 區","抗體可變區的抗原結合部位","抗體的分子量","補體系統"],a:1,
   why:"抗體可變區（尤其 CDR 區）決定抗原結合專一性，Fc 區負責效應功能。",
-  kw:"可變區決定專一性"}
+  kw:"可變區決定專一性",src:["syllabus"]}
 ],
 "物理化學":[
  {q:"熱力學第一定律的數學式是？",
   opts:["ΔU＝q＋w","ΔG＝ΔH−TΔS","PV＝nRT","ΔS≥0"],a:0,
-  why:"ΔU＝q＋w（內能變化＝吸收熱＋外界作功）；ΔG＝ΔH−TΔS 是吉布斯自由能定義。",
-  kw:"ΔU＝q＋w"},
+  why:"採化學慣例（w 為外界對系統作功）ΔU＝q＋w；若採物理慣例（W 為系統對外作功）寫成 ΔU＝Q−W，作答先看符號定義。ΔG＝ΔH−TΔS 是吉布斯自由能定義。",
+  kw:"ΔU＝q＋w",src:["syllabus"]},
  {q:"定溫定壓下，化學反應自發進行的判準是？",
   opts:["ΔH＜0","ΔG＜0","ΔS＜0","ΔU＜0"],a:1,
   why:"定溫定壓下 ΔG＜0 反應自發，ΔG＝0 平衡，ΔG＞0 非自發。",
-  kw:"ΔG＜0 自發"},
+  kw:"ΔG＜0 自發",src:["syllabus"]},
  {q:"勒沙特列原理說的是？",
   opts:["平衡系統受擾動時，會朝減弱擾動的方向移動","反應速率與濃度成正比","能量守恆","熵永遠減少"],a:0,
   why:"改變濃度、壓力或溫度，平衡會移動以抵消擾動的一部分。",
-  kw:"平衡移動減弱擾動"}
+  kw:"平衡移動減弱擾動",src:["syllabus"]}
 ],
 "工業設計":[
  {q:"色彩的三屬性是？",
   opts:["紅、黃、藍","色相、明度、彩度","色溫、對比、飽和","原色、間色、複色"],a:1,
   why:"色相（Hue）、明度（Value）、彩度（Chroma）是色彩三屬性。",
-  kw:"色相／明度／彩度"},
+  kw:"色相／明度／彩度",src:["syllabus"]},
  {q:"人因工程在產品設計中的主要目的是？",
   opts:["降低材料成本","使產品尺寸與操作符合人體尺寸與能力","增加產品重量","讓外觀更複雜"],a:1,
   why:"人因工程考量人體計測、力量、認知負荷，讓產品好用、安全、減少疲勞。",
-  kw:"符合人體尺寸與能力"},
+  kw:"符合人體尺寸與能力",src:["syllabus"]},
  {q:"設計專利與工業設計的關係，下列何者正確？",
   opts:["設計專利保護產品功能","設計專利保護產品外觀，是工業設計成果的法律保護方式之一","工業設計成果只能用商標保護","設計專利期限與發明相同"],a:1,
   why:"工業設計的外觀創作可透過設計專利（15 年）保護，功能則屬發明／新型專利。",
-  kw:"設計專利保護外觀（15 年）"}
+  kw:"設計專利保護外觀（15 年）",src:["lawFull","syllabus"]}
 ],
 "計算機結構":[
  {q:"快取（cache）能提升效能的主要原理是？",
   opts:["提高時脈頻率","利用程式的時間與空間局部性，減少存取主記憶體次數","增加硬碟容量","減少指令數量"],a:1,
   why:"程式存取具有局部性（locality），把常用資料放在快速快取，大幅降低平均存取時間。",
-  kw:"局部性原理"},
+  kw:"局部性原理",src:["syllabus"]},
  {q:"管線化（pipelining）處理器中，資料相依造成的停頓稱為？",
   opts:["快取失誤","管線危害（hazard）","中斷","分頁錯誤"],a:1,
   why:"結構、資料、控制三種 hazard 會造成管線停頓（stall），可用 forwarding、分支預測緩解。",
-  kw:"hazard 造成 stall"},
+  kw:"hazard 造成 stall",src:["syllabus"]},
  {q:"記憶體階層中，速度最快但容量最小的是？",
   opts:["主記憶體","快取","暫存器","硬碟"],a:2,
   why:"階層由快到慢：暫存器＞快取＞主記憶體＞輔助儲存，容量則相反。",
-  kw:"暫存器最快最小"}
+  kw:"暫存器最快最小",src:["syllabus"]}
 ]
 };
 var verifySession=null;   /* 進行中的驗證 {subjectId,chapter,quiz:[題目],answers:{},checks:{},recall,warned,result} */
@@ -3177,7 +3247,7 @@ function renderVerify(){
             '<span class="box">'+(sel?"✓":"")+'</span><span>'+esc(c)+'</span></button>';
         }).join("")+'</div></div>';
       html+='<div class="verify-step"><h4><span class="step-no">3</span>概念小測驗</h4>'+
-        '<p>共 '+s.quiz.length+' 題，選了就看解析；答錯的關鍵字會列進弱點清單。</p>'+
+        '<p>共 '+s.quiz.length+' 題，選了就看解析與法規／判決／試題依據連結；答錯的關鍵字會列進弱點清單。</p>'+
         s.quiz.map(function(q,n){
           var chosen=s.answers[n], done=chosen!==undefined;
           var opts=q.opts.map(function(o,oi){
@@ -3188,10 +3258,21 @@ function renderVerify(){
               (done?" disabled":"")+'>'+String.fromCharCode(65+oi)+". "+esc(o)+
               (done&&oi===q.a?" ✓":"")+(done&&oi===chosen&&oi!==q.a?" ✗":"")+'</button>';
           }).join("");
+          var srcHtml=(q.src&&q.src.length)
+            ? '<div class="src-list"><span class="src-title">依據</span>'+
+              q.src.map(function(k){
+                var src=VERIFY_SOURCES[k];
+                return src
+                  ? '<a class="src-chip" href="'+src.url.replace(/&/g,"&amp;")+
+                    '" target="_blank" rel="noopener">'+esc(src.label)+'</a>'
+                  : "";
+              }).join("")+'</div>'
+            : "";
           var explain=done
             ? '<div class="explain"><b>'+(chosen===q.a?"答對了 🎉":
                 "答錯了，正確答案是 "+String.fromCharCode(65+q.a))+'</b>　'+
-              esc(q.why)+'<br>關鍵字：<span class="kw">'+esc(q.kw)+'</span></div>'
+              esc(q.why)+'<br>關鍵字：<span class="kw">'+esc(q.kw)+'</span>'+
+              srcHtml+'</div>'
             : "";
           return '<div class="quiz-q"><div class="stem"><span class="qno">Q'+(n+1)+
             '</span>'+esc(q.q)+'</div><div class="quiz-opts">'+opts+'</div>'+explain+'</div>';
